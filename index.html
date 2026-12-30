@@ -1139,6 +1139,8 @@
   /* ================= HERO v2 — 5-slide editorial film ================= */
   .hero { height: 500px; background: #1B1418; }
   .hero-slide { transition: opacity 950ms ease; }
+  .hero-slide img { position: absolute; inset: 0; }
+  .hero-content { position: absolute; inset: 0; z-index: 2; height: auto; width: 100%; }
   .hero-slide.active img { animation: heroKenBurnsA 11s ease-out both; }
   .hero-slide[data-motion="right"].active img { animation-name: heroKenBurnsB; }
   .hero-slide[data-motion="still"].active img { animation-name: heroKenBurnsC; }
