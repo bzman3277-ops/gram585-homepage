@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gram585 공식 홈페이지 시안</title>
+<link rel="icon" type="image/png" href="assets/brand-logo.png">
+<style>
+  /*
+    Champagne Silk Showroom (Pandagold mood) — warm alabaster ground (#FAF8F5),
+    crisp gallery cards (#FFFFFF), champagne-taupe editorial hero, deep charcoal ink (#1C1917),
+    and muted antique gold (#9A7B4F).
+    Paired with transparent weight/karat pricing, a private reservation showroom in Bupyeong,
+    and the GRAM585 champagne-silk packaging promise.
+  */
+
+  :root {
+    --ground: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE9;
+    --ink: #1C1917;
+    --ink-sub: #57534E;
+    --ink-muted: #8C857D;
+    --line: #E7E1D8;
+    --gold: #9A7B4F;
+    --gold-soft: #F4EFE6;
+    --btn-bg: #1C1917;
+    --btn-fg: #FFFFFF;
+    --radius-sm: 4px;
+    --radius-md: 10px;
+    --font-serif: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* Top Navigation (Pandagold style) */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  /* Official brand logo (assets/brand-logo.png, 1024x1024 white ground) shown
+     through cropped frames; multiply drops the white so it melts into the
+     ivory/cream palette without a visible box. */
+  .brand-logo {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .brand-logo img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  /* Emblem only (arch + diamond), source region 384x328 at (320,275) */
+  .brand-mark {
+    width: 36px;
+    aspect-ratio: 384 / 328;
+  }
+  .brand-mark img {
+    width: 266.667%;
+    left: -83.333%;
+    top: -83.841%;
+  }
+  /* Full lockup (emblem + 그램585 + JEWELRYSHOP), source region 392x485 at (316,271) */
+  .brand-lockup-img {
+    aspect-ratio: 392 / 485;
+  }
+  .brand-lockup-img img {
+    width: 261.224%;
+    left: -80.612%;
+    top: -55.876%;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-sub);
+  }
+  .desktop-nav button {
+    background: none;
+    border: none;
+    padding: 8px 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-sub);
+    cursor: pointer;
+    position: relative;
+    transition: color 150ms ease;
+    white-space: nowrap;
+  }
+  .desktop-nav button:hover,
+  .desktop-nav button.active {
+    color: var(--ink);
+  }
+  .desktop-nav button.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1.5px;
+    background: var(--ink);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .icon-btn:active { background: var(--surface-soft); }
+  .reserve-pill {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Search Drawer */
+  .search-bar {
+    display: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 18px;
+  }
+  .search-bar.open { display: block; }
+  .search-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-size: 14px;
+    background: var(--ground);
+    color: var(--ink);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--ink); }
+
+  /* Full-bleed Hero Slider (Pandagold signature) */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    background: #3D352E;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 550ms ease;
+    pointer-events: none;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(24, 20, 17, 0.56) 0%,
+      rgba(24, 20, 17, 0.28) 52%,
+      rgba(24, 20, 17, 0.14) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 36px 22px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 6.5vw, 62px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    max-width: 560px;
+  }
+  .hero-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+    margin: 0 0 24px;
+    max-width: 420px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-width: 176px;
+    height: 46px;
+    padding: 0 18px;
+    background: #FFFFFF;
+    color: #1C1917;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: transform 150ms ease, background 150ms ease;
+  }
+  .hero-cta:active { transform: scale(0.98); }
+
+  .hero-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    z-index: 3;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-arrow {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: width 200ms ease, background 200ms ease;
+  }
+  .dot.active {
+    width: 22px;
+    background: #FFFFFF;
+  }
+  .hero-index {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .hero-index-line {
+    width: 44px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  /* 3-Pillar Trust Strip */
+  .trust-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .trust-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+  }
+  .trust-num {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--gold);
+    width: 26px;
+    flex-shrink: 0;
+  }
+  .trust-copy strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .trust-copy span {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Main Catalog Section */
+  .catalog-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 18px 48px;
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .section-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--ink-sub);
+    margin: 0;
+  }
+
+  /* Primary Category Tabs */
+  .primary-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .primary-tabs::-webkit-scrollbar { display: none; }
+  .ptab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 150ms ease;
+  }
+  .ptab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .ptab .ptab-new {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .ptab.active .ptab-new { color: #E9D3AC; }
+
+  /* Sub-category Chips */
+  .sub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  .sub-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .sub-chips::-webkit-scrollbar { display: none; }
+  .schip {
+    appearance: none;
+    border: none;
+    background: var(--surface-soft);
+    color: var(--ink-sub);
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .schip.active {
+    background: var(--gold);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .result-count {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Ring style chips (3rd level) */
+  .ring-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 2px 0 14px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .ring-bar.show { display: flex; }
+  .ring-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-right: 2px;
+  }
+  .rchip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .rchip.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .category-note {
+    display: none;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    background: var(--gold-soft);
+    border: 1px solid #E6D9C3;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #5A4630;
+  }
+  .category-note.show { display: block; }
+  .category-note strong { color: #3F3020; }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(28, 25, 23, 0.06);
+  }
+  .card-thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    background: linear-gradient(145deg, #F6F1E7 0%, #EBE3D3 100%);
+    color: var(--gold);
+    gap: 6px;
+  }
+  .card-thumb-placeholder span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-sub);
+  }
+  .card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(28, 25, 23, 0.78);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+  .card-badge.gold24 {
+    background: rgba(154, 123, 79, 0.92);
+  }
+  .card-badge.new {
+    background: #B08952;
+  }
+  .card-badge.silver {
+    background: rgba(110, 115, 122, 0.92);
+  }
+  .card-badge.wed {
+    background: rgba(74, 63, 53, 0.9);
+  }
+  .card-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .card-cat {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--ink);
+  }
+  .card-spec {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* 14K / 18K Karat Price Toggle inside Card */
+  .karat-box {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .karat-toggle {
+    display: inline-flex;
+    background: var(--surface-soft);
+    border-radius: 4px;
+    padding: 2px;
+    align-self: flex-start;
+  }
+  .kbtn {
+    border: none;
+    background: transparent;
+    color: var(--ink-sub);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    min-height: 26px;
+  }
+  .kbtn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .price-main {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .price-alt {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Packaging Promise + Showroom (Bupyeong adaptation) */
+  .showroom-section {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 36px 18px 40px;
+  }
+  .showroom-inner,
+  .packaging-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .packaging-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 34px;
+    margin-bottom: 34px;
+    border-bottom: 1px solid var(--line);
+  }
+  .packaging-media {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+  }
+  .packaging-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .packaging-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .packaging-copy .section-title { margin: 0; }
+  .packaging-copy p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+  }
+  .pack-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .pack-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 9px 12px;
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .pack-list li span {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .showroom-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .showroom-brand {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+  }
+  .showroom-brand .brand-lockup-img {
+    width: 104px;
+  }
+  .showroom-card {
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .info-list {
+    display: grid;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .info-item {
+    display: flex;
+    gap: 12px;
+  }
+  .info-label {
+    width: 72px;
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .info-val {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  /* Footer */
+  .site-footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 18px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .footer-brand-logo {
+    width: 52px;
+  }
+  .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Product Detail Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(28, 25, 23, 0.54);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 16px 16px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--surface-soft);
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+  }
+  .modal-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: -6px;
+  }
+  .modal-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    padding: 0;
+    background: var(--surface-soft);
+    cursor: pointer;
+  }
+  .modal-thumb.active { border-color: var(--ink); }
+  .modal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+  }
+  .modal-prices {
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .modal-price-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .modal-price-line strong { font-size: 16px; }
+  .modal-variants {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 8px;
+  }
+  .modal-variants-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .variant-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .variant-row .v-name { color: var(--ink); font-weight: 600; }
+  .variant-row .v-spec { color: var(--ink-muted); font-size: 11.5px; }
+  .variant-row .v-price { color: var(--ink); font-weight: 600; text-align: right; white-space: nowrap; }
+  .modal-pack {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    background: var(--gold-soft);
+    border: 1px solid #E6D9C3;
+    border-radius: var(--radius-md);
+  }
+  .modal-pack img {
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid #E6D9C3;
+  }
+  .modal-pack strong {
+    display: block;
+    font-size: 12.5px;
+    color: #3F3020;
+    margin-bottom: 3px;
+  }
+  .modal-pack p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #5A4630;
+  }
+
+  /* Responsive Breakpoints */
+  @media (min-width: 768px) {
+    .hero { height: 540px; }
+    .trust-inner { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .packaging-inner { grid-template-columns: 1.1fr 1fr; gap: 32px; }
+    .pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .showroom-inner { grid-template-columns: 1.15fr 1fr; gap: 36px; }
+    .modal-backdrop { align-items: center; padding: 24px; }
+    .modal-sheet { border-radius: 14px; padding: 24px; }
+    .hero-index { display: flex; }
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav { display: flex; }
+    .reserve-pill { display: inline-flex; }
+    .hero { height: 600px; }
+    .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-lockup" id="brandHome">
+      <div class="brand-mark brand-logo" aria-hidden="true">
+        <img src="assets/brand-logo.png" alt="">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">GRAM585</span>
+        <span class="brand-sub">부평 주얼리 · 순금</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="주 메뉴">
+      <button type="button" class="active" data-nav="all">전체</button>
+      <button type="button" data-nav="new">NEW 신상</button>
+      <button type="button" data-nav="24k">24K 순금</button>
+      <button type="button" data-nav="14k18k">14K · 18K</button>
+      <button type="button" data-nav="silver">실버 · 진주</button>
+      <button type="button" data-nav="wedding">웨딩</button>
+      <button type="button" data-nav="showroom">쇼룸 안내</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="상품 검색">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20L16.5 16.5"/>
+        </svg>
+      </button>
+      <a class="reserve-pill" href="https://open.kakao.com/o/sMlFuD3i" target="_blank" rel="noopener">예약 · 카톡 상담</a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="search" class="search-input" id="searchInput" placeholder="반지, 목걸이, 피어싱, 실버·진주, 커플링, 돌반지 검색">
+      <button type="button" class="btn-secondary" id="searchClearBtn">닫기</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-label="브랜드 메인 배너">
+  <div class="hero-slide active" data-slide="0">
+    <img src="assets/hero-silk.png" alt="샴페인 실크 위의 24K · 14K 골드 주얼리">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">FINE JEWELRY · 24K &amp; 14K · 18K · SILVER</span>
+      <h1 class="hero-title">Every day,<br>your weight.</h1>
+      <p class="hero-desc">매일의 취향이 되는 14K·18K 주얼리부터 변치 않는 24K 순금, 실버·담수진주까지. 실측 중량 그대로 투명하게 제안합니다.</p>
+      <button type="button" class="hero-cta" data-jump="all">
+        <span>전체 주얼리 보기</span>
+        <span>↗</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-slide" data-slide="1">
+    <img src="assets/p_24k_chain.jpg" alt="24K 순금 2돈 체인 목걸이">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">PURE GOLD 99.9%</span>
+      <h1 class="hero-title">Timeless<br>24K Gold.</h1>
+      <p class="hero-desc">목걸이·팔찌·반지부터 돌반지·돌팔찌·골드바까지, 소중한 날의 마음을 순금으로 전하세요.</p>
+      <button type="button" class="hero-cta" data-jump="24k">
+        <span>24K 순금 보기</span>
+        <span>↗</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-slide" data-slide="2">
+    <img src="assets/p_wed_milgrain.jpg" alt="클래식 밀그레인 웨딩 커플링">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">WEDDING COLLECTION</span>
+      <h1 class="hero-title">Two hands,<br>one promise.</h1>
+      <p class="hero-desc">프라이빗 부평 쇼룸에서 14K·18K 웨딩밴드를 직접 착용해 보고 1:1 맞춤 상담을 받아보세요.</p>
+      <button type="button" class="hero-cta" data-jump="wedding">
+        <span>웨딩 컬렉션 보기</span>
+        <span>↗</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-dots">
+      <button type="button" class="hero-arrow" id="prevSlide" aria-label="이전 배너">‹</button>
+      <button type="button" class="dot active" data-dot="0" aria-label="배너 1"></button>
+      <button type="button" class="dot" data-dot="1" aria-label="배너 2"></button>
+      <button type="button" class="dot" data-dot="2" aria-label="배너 3"></button>
+      <button type="button" class="hero-arrow" id="nextSlide" aria-label="다음 배너">›</button>
+    </div>
+    <div class="hero-index">
+      <span>THE ART OF GOLD</span>
+      <span class="hero-index-line"></span>
+      <span id="slideCounter">01 / 03</span>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="gram585 약속">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-num">01</span>
+      <div class="trust-copy">
+        <strong>실측 중량 · 정품 보증</strong>
+        <span>24K·18K·14K 정식 함량 각인 및 보증서 발급</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">02</span>
+      <div class="trust-copy">
+        <strong>14K · 18K 투명한 가격 비교</strong>
+        <span>동일 디자인의 14K·18K 가격을 한눈에 선택</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">03</span>
+      <div class="trust-copy">
+        <strong>선물 같은 GRAM585 패키지</strong>
+        <span>쇼핑백 · 쥬얼리 박스 · 린넨 파우치 · 품질보증서 포장</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="catalog-section" id="catalog">
+  <div class="section-head">
+    <span class="section-kicker">COLLECTION</span>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <h2 class="section-title">카테고리별 주얼리</h2>
+      <button type="button" id="rateToggleBtn" style="border:1px solid var(--line); background:var(--surface); color:var(--ink-sub); font-size:12px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer;">
+        기준 금시세 <span id="rateBadgeVal">620,000</span>원/돈 · 시세 조정
+      </button>
+    </div>
+    <p class="section-sub">14K · 18K 제품은 카드 안의 버튼으로 함량별 가격을 바로 바꿔 볼 수 있어요. 실버·진주 라인은 실버 단일가로 안내해 드려요.</p>
+  </div>
+
+  <div id="rateAdminPanel" style="display:none; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:16px; margin-bottom:18px; gap:12px; flex-direction:column;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+      <strong style="font-size:14px;">금시세 일괄 연동 (관리자)</strong>
+      <span style="font-size:12px; color:var(--ink-muted);">1돈(3.75g) 기준 시세를 바꾸면 24K·18K·14K 전 품목이 자동 계산됩니다. (실버·진주는 제외)</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input type="number" id="goldRateInput" value="620000" step="1000" style="height:40px; width:150px; padding:0 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:14px; font-weight:600;">
+      <button type="button" id="applyGoldRateBtn" class="btn-primary" style="height:40px; padding:0 14px;">전 품목 일괄 적용</button>
+      <button type="button" id="resetGoldRateBtn" class="btn-secondary" style="height:40px; padding:0 12px;">기본값(62만)</button>
+      <button type="button" id="exportCsvBtn" class="btn-secondary" style="height:40px; padding:0 12px;">스마트스토어용 CSV</button>
+    </div>
+  </div>
+
+  <div class="primary-tabs" id="primaryTabs" role="tablist">
+    <button type="button" class="ptab active" data-cat="all">전체 보기</button>
+    <button type="button" class="ptab" data-cat="new">NEW 신상<span class="ptab-new">NEW</span></button>
+    <button type="button" class="ptab" data-cat="24k">24K 순금</button>
+    <button type="button" class="ptab" data-cat="14k18k">14K · 18K 주얼리</button>
+    <button type="button" class="ptab" data-cat="silver">실버 · 진주</button>
+    <button type="button" class="ptab" data-cat="wedding">웨딩</button>
+  </div>
+
+  <div class="sub-bar">
+    <div class="sub-chips" id="subChips"></div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+
+  <div class="ring-bar" id="ringBar">
+    <span class="ring-label">반지 스타일</span>
+    <div class="sub-chips" id="ringChips"></div>
+  </div>
+
+  <div class="category-note" id="weddingNote">
+    <strong>웨딩 · 커플링 안내</strong> — 웨딩밴드·커플링은 매장에서 직접 착용해 보시고 사이즈·각인·함량(14K / 18K)을 1:1로 상담해 드려요. 프로포즈 링은 솔리테어 스톤 세팅으로 상담 가능합니다. 부평 쇼룸은 100% 예약제로 운영해요.
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</main>
+
+<section class="showroom-section" id="showroom">
+  <div class="packaging-inner" id="packaging">
+    <div class="packaging-media">
+      <img src="assets/packaging-set.png" alt="GRAM585 쇼핑백 · 블러시 핑크 쥬얼리 박스 · 린넨 파우치 · 품질보증서 · 제품 정보 카드 패키지">
+    </div>
+    <div class="packaging-copy">
+      <span class="section-kicker">PACKAGING PROMISE</span>
+      <h2 class="section-title">선물처럼, 안전하게</h2>
+      <p>모든 GRAM585 주얼리는 하나하나 정성껏 포장해 선물 같은 마음으로 전해드려요. 소중한 분께 드리는 선물이라면 메시지 카드도 함께 넣어 드립니다.</p>
+      <ul class="pack-list">
+        <li><span>01</span>GRAM585 쇼핑백 (블러시 핑크 리본)</li>
+        <li><span>02</span>블러시 핑크 쥬얼리 박스</li>
+        <li><span>03</span>GRAM585 린넨 파우치</li>
+        <li><span>04</span>품질보증서 (QUALITY WARRANTY)</li>
+        <li><span>05</span>제품 정보 카드 (함량 · 중량 기재)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="showroom-inner">
+    <div>
+      <div class="showroom-brand">
+        <div class="brand-lockup-img brand-logo">
+          <img src="assets/brand-logo.png" alt="gram585 주얼리샵 공식 로고">
+        </div>
+      </div>
+      <span class="section-kicker">PRIVATE SHOWROOM</span>
+      <h2 class="section-title" style="margin:6px 0 10px;">인천 부평 쇼룸 안내</h2>
+      <p class="section-sub" style="line-height:1.65; max-width:500px;">
+        실제 착용감과 중량을 직접 확인하실 수 있도록 100% 예약제로 운영합니다.
+        방문 상담뿐 아니라 순금·18K·14K·치금 매입 및 카카오톡 비대면 주문도 편하게 문의하세요.
+      </p>
+      <div class="cta-group" style="margin-top:18px;">
+        <a class="btn-primary" href="https://smartstore.naver.com/gram585" target="_blank" rel="noopener">네이버 스마트스토어 바로가기</a>
+        <a class="btn-secondary" href="https://open.kakao.com/o/sMlFuD3i" target="_blank" rel="noopener">카카오톡 오픈채팅 상담</a>
+        <a class="btn-secondary" href="prompt:gram585 홈페이지 시안에서 수정하고 싶은 부분이나 추가할 내용이 있어요.">시안 피드백 보내기</a>
+      </div>
+    </div>
+
+    <div class="showroom-card">
+      <div class="info-list">
+        <div class="info-item">
+          <span class="info-label">매장명</span>
+          <span class="info-val">gram585 (그램585)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">주소</span>
+          <span class="info-val">인천광역시 부평구 길주로 659, 6층</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">운영시간</span>
+          <span class="info-val">매일 15:00 – 22:00 (100% 예약제)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">취급 품목</span>
+          <span class="info-val">24K 순금 · 18K · 14K · 실버·진주 · 웨딩 · 고금 매입</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">인스타그램</span>
+          <span class="info-val">@geumseok_gold</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <div class="footer-brand-logo brand-lockup-img brand-logo">
+      <img src="assets/brand-logo.png" alt="gram585 주얼리샵 공식 로고">
+    </div>
+    <div class="footer-brand-text">
+      <strong style="color:var(--ink);">GRAM585 · 부평 주얼리 &amp; 순금 쇼룸</strong>
+      <span>인천광역시 부평구 길주로 659, 6층 · 매일 15:00 – 22:00 예약제 운영</span>
+    </div>
+  </div>
+  <span>표시된 14K·18K·24K 가격은 기준 금시세(620,000원/돈) 반영 시안이며, 실주문 시 당일 시세에 맞춰 안내됩니다. 실버·진주 라인은 실버 단일가로 안내됩니다.</span>
+</footer>
+
+<!-- Product Detail Modal -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet">
+    <div class="modal-top">
+      <span class="section-kicker" id="modalCat">CATEGORY</span>
+      <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+    </div>
+    <img class="modal-img" id="modalImg" src="" alt="" style="display:none;">
+    <div class="card-thumb-placeholder" id="modalPlaceholder" style="display:none; aspect-ratio:16/9; border-radius:10px;">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L25 11L14 26L3 11L14 2Z" stroke="#9A7B4F" stroke-width="1.5"/>
+      </svg>
+      <span>매장 맞춤 제작 · 실물 상담 품목</span>
+    </div>
+    <div class="modal-thumbs" id="modalThumbs" style="display:none;"></div>
+    <h3 id="modalTitle" style="margin:0; font-size:20px; font-weight:700;"></h3>
+    <p id="modalSpec" style="margin:0; font-size:13px; color:var(--ink-sub);"></p>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-prices" id="modalPrices"></div>
+    <div class="modal-pack">
+      <img src="assets/packaging-set.png" alt="GRAM585 패키지 구성">
+      <div>
+        <strong>패키지 구성 안내</strong>
+        <p>GRAM585 쇼핑백 · 블러시 핑크 쥬얼리 박스 · GRAM585 린넨 파우치 · 품질보증서 · 제품 정보 카드에 담아 정성껏 포장해 드립니다.</p>
+      </div>
+    </div>
+    <div class="cta-group">
+      <a class="btn-primary" id="modalStore" href="https://smartstore.naver.com/gram585" target="_blank" rel="noopener" style="flex:1;">스마트스토어 바로구매</a>
+      <a class="btn-secondary" id="modalKakao" href="https://open.kakao.com/o/sMlFuD3i" target="_blank" rel="noopener" style="flex:1;">카톡 상담</a>
+      <button type="button" class="btn-secondary" id="modalCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUB_FILTERS = {
+  "all": [
+    { key: "all", label: "전체" },
+    { key: "new", label: "NEW 신상" },
+    { key: "반지", label: "반지" },
+    { key: "목걸이", label: "목걸이" },
+    { key: "귀걸이", label: "귀걸이" },
+    { key: "피어싱", label: "피어싱" },
+    { key: "팔찌", label: "팔찌" },
+    { key: "24k", label: "24K 순금" },
+    { key: "silver", label: "실버 · 진주" },
+    { key: "wedding", label: "웨딩" }
+  ],
+  "new": [
+    { key: "all", label: "NEW 전체" },
+    { key: "반지", label: "반지" },
+    { key: "목걸이", label: "목걸이" },
+    { key: "귀걸이", label: "귀걸이" },
+    { key: "피어싱", label: "피어싱" },
+    { key: "24k", label: "24K 순금" }
+  ],
+  "24k": [
+    { key: "all", label: "순금 전체" },
+    { key: "목걸이", label: "목걸이" },
+    { key: "반지", label: "반지" },
+    { key: "귀걸이", label: "귀걸이" },
+    { key: "팔찌", label: "팔찌" },
+    { key: "순금제품들", label: "순금 제품들 (돌반지·선물·골드바)" }
+  ],
+  "14k18k": [
+    { key: "all", label: "14K·18K 전체" },
+    { key: "반지", label: "반지" },
+    { key: "목걸이", label: "목걸이" },
+    { key: "팔찌", label: "팔찌" },
+    { key: "귀걸이", label: "귀걸이" },
+    { key: "피어싱", label: "피어싱" }
+  ],
+  "silver": [
+    { key: "all", label: "실버·진주 전체" },
+    { key: "목걸이", label: "목걸이" },
+    { key: "팔찌", label: "팔찌" }
+  ],
+  "wedding": [
+    { key: "all", label: "웨딩 전체" },
+    { key: "커플링", label: "웨딩밴드 · 커플링" },
+    { key: "프로포즈", label: "프로포즈 · 솔리테어" }
+  ]
+};
+
+const RING_STYLES = [
+  { key: "all", label: "전체" },
+  { key: "데일리", label: "데일리" },
+  { key: "볼륨", label: "볼륨" },
+  { key: "큐빅·스톤", label: "큐빅 · 스톤" },
+  { key: "모티브", label: "모티브" },
+  { key: "커플링", label: "커플링" }
+];
+
+const ITEMS = [{"id": 69, "no": "", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": true, "name": "투 큐빅 라인 링", "spec": "1.63g · 연꼬냑 큐빅 2알 · 14K·18K", "desc": "섬세하게 새겨진 라인 텍스처 사이로 두 알씩 세팅된 연꼬냑 큐빅이 은은하게 반짝이는 앤틱한 반지예요.", "img": "assets/p_69.jpg", "img2": "assets/p_69_2.jpg", "w": 1.63, "p14": "349,000원", "p18": "419,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 70, "no": "", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": true, "name": "꽈배기 링", "spec": "1.42g · 트위스트 패턴 · 14K·18K", "desc": "입체적인 트위스트 패턴과 매끄러운 유광이 어우러져 움직일 때마다 풍부한 광택을 보여주는 데일리 링이에요.", "img": "assets/p_70.jpg", "img2": "assets/p_70_2.jpg", "w": 1.42, "p14": "289,000원", "p18": "349,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 71, "no": "", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": true, "name": "더블 라인 링", "spec": "1.79g · 두 줄 일체형 · 14K·18K", "desc": "두 줄이 하나로 연결된 디자인으로 적당한 간격과 볼륨감이 돋보여요. 반지 하나로 두 개를 레이어드한 듯한 연출이 가능해요.", "img": "assets/p_71.jpg", "img2": "assets/p_71_2.jpg", "w": 1.79, "p14": "349,000원", "p18": "419,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 1, "no": "1", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": true, "name": "할로우 볼 반지", "spec": "1.5 / 2.0 / 2.5 / 3.0mm · 1~30호 · 14K·18K", "desc": "할로우 공법으로 중량은 낮추고 볼륨감은 그대로 살린 볼 반지예요. 1.5mm의 얇은 라인부터 3.0mm 볼드한 사이즈까지 레이어드용 데일리 링으로 좋아요.", "img": "assets/p_01.jpg", "img2": "", "w": 0.56, "p14": "106,000원 ~ 183,000원", "p18": "121,000원 ~ 219,000원", "variants": [{"name": "1.5mm", "spec": "", "w": 0.35, "p14": "106,000원", "p18": "121,000원", "p24": null, "pSilver": null}, {"name": "2.0mm", "spec": "", "w": 0.46, "p14": "123,000원", "p18": "143,000원", "p24": null, "pSilver": null}, {"name": "2.5mm", "spec": "", "w": 0.58, "p14": "141,000원", "p18": "166,000원", "p24": null, "pSilver": null}, {"name": "3.0mm", "spec": "", "w": 0.86, "p14": "183,000원", "p18": "219,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 2, "no": "2", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": "프로포즈", "isNew": true, "name": "에메랄드 컷 & 오벌 컷 링", "spec": "에메랄드 2.56g / 오벌 1.85g · 4프롱 세팅 · 14K·18K", "desc": "정교한 직선 컷팅의 에메랄드 컷과 부드러운 곡선의 오벌 컷 솔리테어 반지예요. 4프롱 세팅과 슬림한 링 라인이 메인 스톤을 돋보이게 해요. 프로포즈 링으로도 잘 어울려요.", "img": "assets/p_02.jpg", "img2": "", "w": 2.2, "p14": "389,000원 ~ 499,000원", "p18": "469,000원 ~ 609,000원", "variants": [{"name": "에메랄드 컷 링 (8×6)", "spec": "내추럴 화이트 스톤", "w": 2.56, "p14": "499,000원", "p18": "609,000원", "p24": null, "pSilver": null}, {"name": "오벌 컷 링 (6×8)", "spec": "내추럴 화이트 스톤", "w": 1.85, "p14": "389,000원", "p18": "469,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 3, "no": "3", "cat": "24k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": true, "name": "하트 컷팅 목걸이", "spec": "24K 순금 3.75g (1돈) · 18K 장식 0.42g · 42cm", "desc": "사랑스러운 하트 쉐입에 섬세한 방사형 컷팅을 더한 24K 순금 목걸이예요. 큐빅 없이도 화사하게 반짝이고, 하트 가장자리의 볼 디테일이 앤틱한 감성을 더해요.", "img": "assets/p_03.jpg", "img2": "", "w": 3.75, "p24": "899,000원", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 4, "no": "4", "cat": "24k", "subs": ["목걸이", "팔찌"], "ring": null, "wedding": null, "isNew": true, "name": "컷팅 클로버 목걸이 & 팔찌", "spec": "24K 순금 각 3.75g (1돈) · 18K 장식 0.42 / 0.45g", "desc": "행운의 네잎클로버에 방사형 컷팅과 테두리 디테일을 더한 순금 목걸이·팔찌예요. 목걸이와 팔찌를 함께 착용하면 더욱 고급스러워요.", "img": "assets/p_04.jpg", "img2": "", "w": 3.75, "p24": "각 899,000원", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 5, "no": "5", "cat": "24k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": true, "name": "행운을 담은 컷팅 꽃 목걸이", "spec": "24K 순금 3.75g (1돈) · 18K 장식 0.42g · 42cm", "desc": "섬세한 방사형 컷팅을 더한 다섯 개의 꽃이 움직일 때마다 화사하게 반짝이는 순금 목걸이예요.", "img": "assets/p_24k_flower.jpg", "img2": "", "w": 3.75, "p24": "899,000원", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 6, "no": "6", "cat": "14k18k", "subs": ["목걸이", "귀걸이"], "ring": null, "wedding": null, "isNew": true, "name": "플라워 컬렉션 (반지 · 귀걸이 · 목걸이)", "spec": "반지 1.41g / 귀걸이 1.2g / 목걸이 1.88g · 14K·18K", "desc": "꽃잎 하나하나에 섬세한 결을 더해 입체감과 앤틱한 분위기를 살린 플라워 컬렉션이에요. 반지·귀걸이·목걸이를 세트로 코디하기 좋아요.", "img": "assets/p_14k_flower.jpg", "img2": "", "w": 1.5, "p14": "264,000원 ~ 369,000원", "p18": "321,000원 ~ 452,000원", "variants": [{"name": "반지", "spec": "", "w": 1.41, "p14": "286,000원", "p18": "351,000원", "p24": null, "pSilver": null}, {"name": "귀걸이", "spec": "", "w": 1.2, "p14": "264,000원", "p18": "321,000원", "p24": null, "pSilver": null}, {"name": "목걸이", "spec": "", "w": 1.88, "p14": "369,000원", "p18": "452,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 7, "no": "7", "cat": "14k18k", "subs": ["귀걸이", "피어싱"], "ring": null, "wedding": null, "isNew": true, "name": "복을 담은 물고기 귀걸이 & 피어싱", "spec": "1.16g (귀걸이) · 컷팅 귀걸이 & 큐빅 피어싱 · 14K·18K", "desc": "같은 물고기 모티브를 두 가지 느낌으로 만나보세요. 몸통을 비운 컷팅 귀걸이와 작은 큐빅을 촘촘히 세팅한 피어싱이에요.", "img": "assets/p_07.jpg", "img2": "", "w": 1.16, "p14": "256,000원", "p18": "311,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 8, "no": "8", "cat": "24k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": true, "name": "순금 2돈 체인 목걸이", "spec": "24K 순금 7.5g (2돈) · 18K 잠금장식 0.42g", "desc": "촘촘하게 맞물린 고리마다 빛이 맺히는 24K 순금 2돈 체인 목걸이예요. 펜던트 없이 체인 하나만으로도 존재감이 있어요.", "img": "assets/p_24k_chain.jpg", "img2": "", "w": 7.5, "p24": "1,590,000원", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 9, "no": "9", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": true, "name": "하트 & 플라워 컷팅 반지", "spec": "하트 0.98g / 플라워 0.97g · 14K·18K", "desc": "하트는 스톤 세 알, 플라워는 둥근 테두리 안에 다섯 알이 꽃처럼 모인 컷팅 반지 2종이에요. 밴드 옆 링크의 각진 컷팅이 움직일 때마다 반짝여요.", "img": "assets/p_09.jpg", "img2": "", "w": 0.98, "p14": "230,000원", "p18": "278,000원 ~ 279,000원", "variants": [{"name": "하트", "spec": "스톤 3알", "w": 0.98, "p14": "230,000원", "p18": "279,000원", "p24": null, "pSilver": null}, {"name": "플라워", "spec": "스톤 5알", "w": 0.97, "p14": "230,000원", "p18": "278,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 10, "no": "10", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": true, "name": "컷팅 잎사귀 & 라인 나비 피어싱", "spec": "잎사귀 0.28g / 나비 0.23g · 14K·18K", "desc": "사선 컷팅이 포인트인 잎사귀 피어싱과 날개 안쪽을 비워 얇은 라인이 돋보이는 나비 피어싱이에요. 나란히 매치해도 예뻐요.", "img": "assets/p_10.jpg", "img2": "", "w": 0.28, "p14": "99,000원", "p18": "112,000원 ~ 114,000원", "variants": [{"name": "잎사귀", "spec": "", "w": 0.28, "p14": "99,000원", "p18": "114,000원", "p24": null, "pSilver": null}, {"name": "나비", "spec": "", "w": 0.23, "p14": "99,000원", "p18": "112,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 11, "no": "11", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "미니 가위 & 매듭 피어싱", "spec": "가위 0.34g / 매듭 0.27g · 14K·18K", "desc": "동글한 손잡이부터 얇아지는 날까지 앙증맞게 담은 미니 가위 피어싱과 두 줄 매듭 피어싱이에요.", "img": "assets/p_11.jpg", "img2": "", "w": 0.34, "p14": "99,000원", "p18": "113,000원 ~ 115,000원", "variants": [{"name": "가위", "spec": "", "w": 0.34, "p14": "99,000원", "p18": "115,000원", "p24": null, "pSilver": null}, {"name": "매듭", "spec": "", "w": 0.27, "p14": "99,000원", "p18": "113,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 12, "no": "12", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "스마일 꽃 피어싱", "spec": "0.32g · 화이트 / 핑크 / 옐로우 · 14K·18K", "desc": "동글동글한 꽃잎 안에 방긋 웃는 얼굴을 담은 피어싱이에요. 꽃잎 테두리를 따라 이어진 작은 알갱이가 은은하게 반짝여요.", "img": "assets/p_12.jpg", "img2": "", "w": 0.32, "p14": "99,000원", "p18": "115,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 13, "no": "13", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "행운 물고기 딸랑이 반지", "spec": "2.29g · 물고기 & 클로버 참 · 14K·18K", "desc": "물고기와 네잎클로버 참이 손을 움직일 때마다 살랑살랑 흔들리는 반지예요. 두 줄이 한 몸으로 이어져 레이어드한 듯한 볼륨감을 줘요.", "img": "assets/p_13.jpg", "img2": "", "w": 2.29, "p14": "399,000원", "p18": "497,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 14, "no": "14", "cat": "14k18k", "subs": ["귀걸이"], "ring": null, "wedding": null, "isNew": false, "name": "리본 귀걸이", "spec": "1.22g · 원터치 · 14K·18K", "desc": "리본 라인을 따라 섬세한 컷팅이 들어가고 가운데 동그란 큐빅이 매듭처럼 포인트를 잡아주는 원터치 귀걸이예요.", "img": "assets/p_14k_ribbon.jpg", "img2": "", "w": 1.22, "p14": "270,000원", "p18": "328,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 15, "no": "15", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": false, "name": "빈티지 스타 볼 반지", "spec": "1.05g · 화이트 / 로즈 · 14K·18K", "desc": "동글동글한 볼 라인에 빈티지한 원형 프레임과 별빛 스톤 세팅을 더한 반지예요.", "img": "assets/p_15.jpg", "img2": "", "w": 1.05, "p14": "220,000원", "p18": "268,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 16, "no": "16", "cat": "14k18k", "subs": ["반지"], "ring": "커플링", "wedding": "커플링", "isNew": false, "name": "클래식 밀그레인 웨딩 커플링", "spec": "대 3.41g / 소 2.1g · 14K·18K 맞춤 각인", "desc": "섬세한 밀그레인 디테일과 세련된 라인 장식이 어우러진 클래식 커플링이에요. 데일리 커플링부터 웨딩밴드, 기념일 반지까지 두루 어울려요.", "img": "assets/p_wed_milgrain.jpg", "img2": "", "w": 2.75, "p14": "세트 1,100,000원", "p18": "세트 1,359,000원", "variants": [{"name": "세트 (대+소)", "spec": "", "w": 5.51, "p14": "1,100,000원", "p18": "1,359,000원", "p24": null, "pSilver": null}, {"name": "대", "spec": "", "w": 3.41, "p14": "648,000원", "p18": "808,000원", "p24": null, "pSilver": null}, {"name": "소", "spec": "", "w": 2.1, "p14": "452,000원", "p18": "551,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 17, "no": "17", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": false, "name": "앤틱 컷팅 감성 반지", "spec": "1.4g · 14K·18K", "desc": "밀그레인 디테일과 플라워 모티브가 어우러진 앤틱한 반지예요. 메인 스톤을 감싸는 정교한 컷팅이 빛을 풍성하게 반사해요.", "img": "assets/p_17.jpg", "img2": "", "w": 1.4, "p14": "290,000원", "p18": "353,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 18, "no": "18", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "체인 모티브 패턴 반지", "spec": "대 1.89g / 소 1.64g · 14K·18K", "desc": "감각적인 체인 모티브에 입체적인 텍스처를 더한 반지예요. 단독 착용만으로도 확실한 포인트가 되어줘요.", "img": "assets/p_14k_chainring.jpg", "img2": "", "w": 1.76, "p14": "300,000원 ~ 330,000원", "p18": "372,000원 ~ 411,000원", "variants": [{"name": "대", "spec": "", "w": 1.89, "p14": "330,000원", "p18": "411,000원", "p24": null, "pSilver": null}, {"name": "소", "spec": "", "w": 1.64, "p14": "300,000원", "p18": "372,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 19, "no": "19", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": false, "name": "슬림 체인 반지", "spec": "1.55g · 핑크 / 옐로우 / 화이트 · 14K·18K", "desc": "슬림한 라인에 세련된 체인 모티브와 섬세한 스톤 반짝임을 더한 반지예요. 단독으로도, 레이어드로도 잘 어울려요.", "img": "assets/p_19.jpg", "img2": "", "w": 1.55, "p14": "310,000원", "p18": "375,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 20, "no": "20", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": false, "name": "오벌 컷팅 반지", "spec": "1.43g · 14K·18K", "desc": "입체적인 오벌 컷팅 장식과 매끄러운 볼륨 장식을 교차 배치한 반지예요. 밀그레인 테두리 디테일이 고급스러운 앤틱 무드를 더해요.", "img": "assets/p_20.jpg", "img2": "", "w": 1.43, "p14": "290,000원", "p18": "356,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 21, "no": "21", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "인기 투라인 반지", "spec": "2.05g · 두 줄 일체형 · 14K·18K", "desc": "코코 라인, 물고기 모티브, 인터로킹 체인 디자인을 하나의 반지에 담았어요. 두 줄이 이어져 반지 하나만으로 레이어드한 듯한 볼륨감을 줘요.", "img": "assets/p_21.jpg", "img2": "", "w": 2.05, "p14": "370,000원", "p18": "458,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 22, "no": "22", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": "프로포즈", "isNew": false, "name": "원스톤 랩다이아 솔리테어 링", "spec": "1.01g · 랩다이아몬드 세팅 · 14K·18K", "desc": "매끄럽게 흐르는 밴드 라인에 다이아 하나로 포인트를 더한 솔리테어 반지예요. 안쪽 반 할로우 처리로 가볍고 착용감이 좋아요.", "img": "assets/p_14k_onestone.jpg", "img2": "", "w": 1.01, "p14": "230,000원", "p18": "277,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 23, "no": "23", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": false, "name": "오벌 포인트 반지", "spec": "1.12g · 14K·18K", "desc": "가느다란 링 라인에 오벌 모티브와 섬세한 스톤 세팅을 더한 데일리 반지예요.", "img": "assets/p_23.jpg", "img2": "", "w": 1.12, "p14": "250,000원", "p18": "302,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 24, "no": "24", "cat": "14k18k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "키 모티브 펜던트 목걸이", "spec": "총 3.1g (메달 0.85g) · 스퀘어 스톤 + 미니 키 펜던트 · 14K·18K", "desc": "맑게 빛나는 스퀘어 스톤에 앙증맞은 미니 키 펜던트가 더해진 목걸이예요. 단독으로도, 레이어드로도 잘 어울려요.", "img": "assets/p_14k_key.jpg", "img2": "", "w": 3.1, "p14": "499,000원", "p18": "619,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 25, "no": "25", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "통통 볼륨 하트 반지", "spec": "2.65g · 할로우 구조 · 옐로우 / 핑크 · 14K·18K", "desc": "빵빵한 볼륨감과 깔끔한 하트 쉐입이 매력적인 반지예요. 속이 비어 있는 할로우 구조라 가볍고 착용감이 편안해요.", "img": "assets/p_25.jpg", "img2": "", "w": 2.65, "p14": "420,000원", "p18": "525,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 26, "no": "26", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "볼륨 반지", "spec": "3.2g · 두 줄 일체형 · 14K·18K", "desc": "반짝이는 스톤 라인과 매끈한 민자 라인이 만난 일체형 볼륨 반지예요. 하나만 착용해도 두 개를 낀 듯한 입체감이 살아나요.", "img": "assets/p_26.jpg", "img2": "", "w": 3.2, "p14": "499,000원", "p18": "623,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 27, "no": "27", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "리본 포인트 피어싱", "spec": "0.32g · 14K·18K", "desc": "귓볼에 살짝 얹힌 듯한 리본 모양 피어싱이에요. 리본 가운데 스톤 두 알이 작은 사이즈에도 포인트를 확실히 줘요.", "img": "assets/p_27.jpg", "img2": "", "w": 0.32, "p14": "99,000원", "p18": "115,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 28, "no": "28", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "러블리 디테일 하트 반지", "spec": "1.18g · 14K·18K", "desc": "앙증맞은 하트에 반짝이는 스톤과 입체적인 우대 디테일을 더한 반지예요.", "img": "assets/p_28.jpg", "img2": "", "w": 1.18, "p14": "250,000원", "p18": "305,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 29, "no": "29", "cat": "14k18k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "스네이크 볼륨 체인 목걸이", "spec": "대 6.47g / 소 3.43g · 14K·18K", "desc": "뱀이 몸을 감고 있는 듯한 입체적인 디자인의 스네이크 목걸이예요. 유연한 곡선과 스톤 포인트가 고급스러운 분위기를 연출해요.", "img": "assets/p_14k_snake.jpg", "img2": "", "w": 6.47, "p14": "620,000원 ~ 1,090,000원", "p18": "763,000원 ~ 1,361,000원", "variants": [{"name": "대", "spec": "", "w": 6.47, "p14": "1,090,000원", "p18": "1,361,000원", "p24": null, "pSilver": null}, {"name": "소", "spec": "", "w": 3.43, "p14": "620,000원", "p18": "763,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 30, "no": "30", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "포인트 주얼리 피어싱 (십자가 · 곡선)", "spec": "십자가 0.29g / 곡선 0.45g · 14K·18K", "desc": "시크하고 빈티지한 십자가 디자인과 우아한 곡선에 스톤 포인트를 더한 피어싱 2종이에요.", "img": "assets/p_30.jpg", "img2": "", "w": 0.45, "p14": "99,000원 ~ 129,000원", "p18": "114,000원 ~ 151,000원", "variants": [{"name": "십자가", "spec": "", "w": 0.29, "p14": "99,000원", "p18": "114,000원", "p24": null, "pSilver": null}, {"name": "곡선", "spec": "", "w": 0.45, "p14": "129,000원", "p18": "151,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 31, "no": "31", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "하트 포인트 반지", "spec": "0.88g · 핑크 / 리얼화이트 · 14K·18K", "desc": "입체적인 컷팅 하트에 섬세한 볼 테두리와 스톤 포인트를 더한 반지예요.", "img": "assets/p_31.jpg", "img2": "", "w": 0.88, "p14": "220,000원", "p18": "265,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 32, "no": "32", "cat": "14k18k", "subs": ["반지"], "ring": "커플링", "wedding": "커플링", "isNew": false, "name": "원스톤 텍스처 웨딩 커플링", "spec": "대 2.8g / 소 2.25g · 14K·18K", "desc": "자연스러운 굴곡이 살아 있는 텍스처 밴드에 작은 원스톤이 포인트로 박힌 커플링이에요.", "img": "assets/p_wed_texture.jpg", "img2": "", "w": 2.52, "p14": "세트 1,050,000원", "p18": "세트 1,299,000원", "variants": [{"name": "세트 (대+소)", "spec": "", "w": 5.05, "p14": "1,050,000원", "p18": "1,299,000원", "p24": null, "pSilver": null}, {"name": "대", "spec": "", "w": 2.8, "p14": "573,000원", "p18": "711,000원", "p24": null, "pSilver": null}, {"name": "소", "spec": "", "w": 2.25, "p14": "477,000원", "p18": "588,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 33, "no": "33", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "컷팅 클로버 반지", "spec": "1.39g · 리얼화이트 컷팅 · 14K·18K", "desc": "사랑스러운 클로버 디자인에 화사한 반짝임을 더한 포인트 반지예요. 볼 장식과 꽈배기 우대 디테일까지 살아 있어요.", "img": "assets/p_33.jpg", "img2": "", "w": 1.39, "p14": "299,000원", "p18": "367,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 34, "no": "34", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "물방울 두줄 반지", "spec": "2.03g · 핑크 / 화이트 · 14K·18K", "desc": "물방울 모티브가 두 줄로 이어진 러블리한 반지예요. 섬세한 물방울 컷팅과 작은 스톤이 화사하게 반짝여요.", "img": "assets/p_34.jpg", "img2": "", "w": 2.03, "p14": "420,000원", "p18": "517,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 35, "no": "35", "cat": "14k18k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "데일리 참 컬렉션", "spec": "참 4종 + 체인줄 · 14K·18K", "desc": "플라워·썬·스타·원형까지 아기자기한 미니 메달 4종이에요. 똑딱이 형식이라 어디든 부담 없이 착용하기 좋아요.", "img": "assets/p_35.jpg", "img2": "", "w": 0.65, "p14": "145,000원 ~ 370,000원", "p18": "170,000원 ~ 466,000원", "variants": [{"name": "플라워 참", "spec": "", "w": 0.83, "p14": "199,000원", "p18": "238,000원", "p24": null, "pSilver": null}, {"name": "원형 참", "spec": "", "w": 0.53, "p14": "145,000원", "p18": "170,000원", "p24": null, "pSilver": null}, {"name": "스타 참", "spec": "", "w": 0.66, "p14": "165,000원", "p18": "196,000원", "p24": null, "pSilver": null}, {"name": "썬 참", "spec": "", "w": 0.59, "p14": "155,000원", "p18": "183,000원", "p24": null, "pSilver": null}, {"name": "체인줄", "spec": "", "w": 2.02, "p14": "370,000원", "p18": "466,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 36, "no": "36", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "슬림 인터로킹 체인 반지", "spec": "1.3g · 두 줄 레이어드 스타일 · 14K·18K", "desc": "유행에 구애받지 않는 인터로킹 체인 모티브 디자인이에요. 두 줄 레이어드 스타일로 반지 하나만으로도 풍성한 느낌을 연출해요.", "img": "assets/p_36.jpg", "img2": "", "w": 1.3, "p14": "269,000원", "p18": "331,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 37, "no": "37", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": false, "name": "플라워 큐빅 반지", "spec": "1.28g · 14K·18K", "desc": "앙증맞은 플라워 모티브와 반짝이는 큐빅이 만난 반지예요. 꽃잎을 감싸는 입체 세팅과 볼 디테일이 포인트예요.", "img": "assets/p_37.jpg", "img2": "", "w": 1.28, "p14": "299,000원", "p18": "362,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 38, "no": "38", "cat": "14k18k", "subs": ["목걸이", "귀걸이"], "ring": null, "wedding": null, "isNew": false, "name": "클래식 주얼리 세트 (목걸이 · 귀걸이)", "spec": "목걸이 4.39g / 귀걸이 4.37g · 14K·18K", "desc": "작은 큐빅 하나하나가 사랑스럽게 반짝이는 목걸이와 귀걸이 세트예요. 겹쳐진 레터 모티브의 클래식한 디자인이에요.", "img": "assets/p_38.jpg", "img2": "", "w": 4.39, "p14": "859,000원 ~ 879,000원", "p18": "1,070,000원 ~ 1,089,000원", "variants": [{"name": "목걸이", "spec": "", "w": 4.39, "p14": "859,000원", "p18": "1,070,000원", "p24": null, "pSilver": null}, {"name": "귀걸이", "spec": "", "w": 4.37, "p14": "879,000원", "p18": "1,089,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 39, "no": "39", "cat": "14k18k", "subs": ["반지"], "ring": "데일리", "wedding": null, "isNew": false, "name": "엔틱 사각 반지", "spec": "볼륨 3.23g / 원포인트 1.47g · 14K·18K", "desc": "흔하지 않은 사각 모티브에 섬세한 텍스처를 더한 반지예요. 볼륨 스타일과 심플한 원포인트 스타일 두 가지로 만나보세요.", "img": "assets/p_39.jpg", "img2": "", "w": 3.23, "p14": "319,000원 ~ 639,000원", "p18": "389,000원 ~ 794,000원", "variants": [{"name": "볼륨", "spec": "", "w": 3.23, "p14": "639,000원", "p18": "794,000원", "p24": null, "pSilver": null}, {"name": "원포인트", "spec": "", "w": 1.47, "p14": "319,000원", "p18": "389,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 40, "no": "40", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "파리스 태그 반지", "spec": "1.33g · 로프 텍스처 + PARIS 태그 · 14K·18K", "desc": "섬세하게 꼬아진 로프 텍스처에 중앙 볼드한 체인 장식과 찰랑이는 PARIS 태그 포인트를 더한 반지예요.", "img": "assets/p_40.jpg", "img2": "", "w": 1.33, "p14": "289,000원", "p18": "353,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 41, "no": "41", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": false, "name": "큐빅 라인 반지 3종", "spec": "어셔컷 1.61g / 트리플 2.97g / 플라워 2.56g · 14K·18K", "desc": "손끝에서 반짝이는 각기 다른 매력의 큐빅 라인 반지 3종이에요. 하나만 착용해도 확실한 포인트가 되어줘요.", "img": "assets/p_41.jpg", "img2": "", "w": 2.38, "p14": "349,000원 ~ 619,000원", "p18": "427,000원 ~ 761,000원", "variants": [{"name": "어셔컷", "spec": "", "w": 1.61, "p14": "349,000원", "p18": "427,000원", "p24": null, "pSilver": null}, {"name": "트리플", "spec": "", "w": 2.97, "p14": "619,000원", "p18": "761,000원", "p24": null, "pSilver": null}, {"name": "플라워", "spec": "", "w": 2.56, "p14": "519,000원", "p18": "643,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 42, "no": "42", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "볼륨 라이트 반지", "spec": "2.8g · 볼륨 돔 · 14K·18K", "desc": "도톰하고 볼드한 실루엣이 매력적인 볼륨 돔 반지예요. 중량 부담은 낮추고 볼륨감과 디자인 만족도는 높였어요.", "img": "assets/p_42.jpg", "img2": "", "w": 2.8, "p14": "529,000원", "p18": "663,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 43, "no": "43", "cat": "14k18k", "subs": ["반지"], "ring": "커플링", "wedding": "커플링", "isNew": false, "name": "심플 컷팅 웨딩밴드 커플링", "spec": "대 3.6g / 소 2.35g · 14K·18K", "desc": "깔끔한 기본 링에 섬세한 컷팅을 더한 커플링이에요. 안이 비어 있어 겉보기 볼륨에 비해 가볍고 착용감이 편안해요.", "img": "assets/p_wed_cutting.jpg", "img2": "", "w": 2.97, "p14": "세트 1,168,000원", "p18": "세트 1,453,000원", "variants": [{"name": "세트 (대+소)", "spec": "", "w": 5.95, "p14": "1,168,000원", "p18": "1,453,000원", "p24": null, "pSilver": null}, {"name": "대", "spec": "", "w": 3.6, "p14": "689,000원", "p18": "861,000원", "p24": null, "pSilver": null}, {"name": "소", "spec": "", "w": 2.35, "p14": "479,000원", "p18": "592,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 44, "no": "44", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "하트 & 리본 피어싱", "spec": "하트 0.42g / 리본 0.32g · 14K·18K", "desc": "사랑스러운 리본과 볼륨감 있는 하트 디자인으로 데일리룩에 은은한 포인트를 더해주는 피어싱이에요.", "img": "assets/p_44.jpg", "img2": "", "w": 0.42, "p14": "99,000원 ~ 115,000원", "p18": "114,000원 ~ 135,000원", "variants": [{"name": "하트", "spec": "", "w": 0.42, "p14": "115,000원", "p18": "135,000원", "p24": null, "pSilver": null}, {"name": "리본", "spec": "", "w": 0.32, "p14": "99,000원", "p18": "114,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 45, "no": "45", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "매듭 피어싱 (민자 · 큐빅)", "spec": "0.58g (2종) · 14K·18K", "desc": "앙증맞은 매듭 디테일이 돋보이는 러블리한 피어싱 2종이에요. 민자와 큐빅 두 가지로 만나보세요.", "img": "assets/p_45.jpg", "img2": "", "w": 0.58, "p14": "139,000원 ~ 149,000원", "p18": "167,000원 ~ 177,000원", "variants": [{"name": "민자", "spec": "", "w": 0.58, "p14": "139,000원", "p18": "167,000원", "p24": null, "pSilver": null}, {"name": "큐빅", "spec": "", "w": 0.58, "p14": "149,000원", "p18": "177,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 46, "no": "46", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "물고기 피어싱", "spec": "0.52g · 블루 / 화이트 / 레드 · 14K·18K", "desc": "앙증맞은 물고기 모양에 섬세한 빛살 컷팅을 더한 피어싱이에요. 테두리의 볼 장식이 입체감을 더해줘요.", "img": "assets/p_46.jpg", "img2": "", "w": 0.52, "p14": "135,000원", "p18": "160,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 47, "no": "47", "cat": "14k18k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "심플 포인트 주얼리 (스틱 목걸이)", "spec": "목걸이 4.62g (메달만 1.8g) · 14K·18K", "desc": "가녀린 체인에 은은한 반짝임과 깔끔한 스틱 펜던트가 조화를 이루는 목걸이예요. 메달만 단독 구매도 가능해요.", "img": "assets/p_47.jpg", "img2": "", "w": 4.62, "p14": "399,000원 ~ 899,000원", "p18": "485,000원 ~ 1,119,000원", "variants": [{"name": "목걸이", "spec": "", "w": 4.62, "p14": "899,000원", "p18": "1,119,000원", "p24": null, "pSilver": null}, {"name": "메달만", "spec": "", "w": 1.8, "p14": "399,000원", "p18": "485,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 48, "no": "48", "cat": "14k18k", "subs": ["팔찌", "목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "별빛 주얼리 (팔찌 · 목걸이)", "spec": "팔찌 1.35g / 목걸이 1.5g · 14K·18K", "desc": "입체적인 별 장식에 미니 별과 초승달 포인트까지 더한 팔찌·목걸이예요. 길이 조절이 가능한 여유 체인이에요.", "img": "assets/p_14k_star.jpg", "img2": "", "w": 1.35, "p14": "309,000원 ~ 339,000원", "p18": "374,000원 ~ 411,000원", "variants": [{"name": "팔찌", "spec": "", "w": 1.35, "p14": "309,000원", "p18": "374,000원", "p24": null, "pSilver": null}, {"name": "목걸이", "spec": "", "w": 1.5, "p14": "339,000원", "p18": "411,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 49, "no": "49", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "블링 물고기 반지", "spec": "1.2g · 14K·18K", "desc": "앙증맞은 물고기 모티브에 반짝이는 스톤을 촘촘하게 세팅한 반지예요. 행운과 재물을 상징해 선물용으로도 좋아요.", "img": "assets/p_49.jpg", "img2": "", "w": 1.2, "p14": "289,000원", "p18": "347,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 50, "no": "50", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "드롭 피어싱 (민자 · 꼬임)", "spec": "민자 0.34g / 꼬임 0.36g · 14K·18K", "desc": "반짝이는 플라워 큐빅에 섬세한 꼬임 디테일을 더한 드롭 피어싱이에요.", "img": "assets/p_14k_drop.jpg", "img2": "", "w": 0.36, "p14": "99,000원 ~ 105,000원", "p18": "115,000원 ~ 123,000원", "variants": [{"name": "민자", "spec": "", "w": 0.34, "p14": "99,000원", "p18": "115,000원", "p24": null, "pSilver": null}, {"name": "꼬임", "spec": "", "w": 0.36, "p14": "105,000원", "p18": "123,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 51, "no": "51", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "강아지 & 매듭 피어싱", "spec": "강아지 0.48g / 매듭 0.39g · 14K·18K", "desc": "풍선 강아지를 연상시키는 앙증맞은 강아지 피어싱과 감각적인 매듭 피어싱이에요.", "img": "assets/p_51.jpg", "img2": "", "w": 0.48, "p14": "105,000원 ~ 119,000원", "p18": "124,000원 ~ 142,000원", "variants": [{"name": "강아지", "spec": "", "w": 0.48, "p14": "119,000원", "p18": "142,000원", "p24": null, "pSilver": null}, {"name": "매듭", "spec": "", "w": 0.39, "p14": "105,000원", "p18": "124,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 52, "no": "52", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "나비 & 물고기 피어싱", "spec": "물고기 0.31g / 나비 0.37g · 14K·18K", "desc": "사랑스러운 나비와 앙증맞은 물고기 디자인에 내추럴 화이트 컷팅 포인트를 더한 피어싱이에요.", "img": "assets/p_52.jpg", "img2": "", "w": 0.37, "p14": "95,000원 ~ 105,000원", "p18": "110,000원 ~ 123,000원", "variants": [{"name": "물고기", "spec": "", "w": 0.31, "p14": "95,000원", "p18": "110,000원", "p24": null, "pSilver": null}, {"name": "나비", "spec": "", "w": 0.37, "p14": "105,000원", "p18": "123,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 53, "no": "53", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "볼륨 물고기 반지", "spec": "1.32g · 내추럴 화이트 · 14K·18K", "desc": "통통한 물고기 쉐입이 사랑스러운 볼륨감 있는 물고기 반지예요. 입체적인 물고기 디자인에 반짝이는 스톤을 더했어요.", "img": "assets/p_14k_fish.jpg", "img2": "", "w": 1.32, "p14": "289,000원", "p18": "354,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 54, "no": "54", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "귀여운 물고기 큐빅 반지", "spec": "1.22g · 흰큐빅 세팅 · 14K·18K", "desc": "1.2g대 초경량 물고기 쉐입에 큐빅을 촘촘히 세팅한 포인트 반지예요.", "img": "assets/p_54.jpg", "img2": "", "w": 1.22, "p14": "299,000원", "p18": "359,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 55, "no": "55", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "행운과 풍요를 담은 물고기 반지", "spec": "1.53g · 핑크 / 내추럴화이트 컷팅 · 14K·18K", "desc": "두 마리 물고기 라인에 내추럴 화이트 컷팅 디테일과 볼 장식 포인트를 더한 반지예요.", "img": "assets/p_55.jpg", "img2": "", "w": 1.53, "p14": "329,000원", "p18": "399,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 56, "no": "56", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "더블 볼 반지", "spec": "1.98g · 흰큐빅 18알 · 14K·18K", "desc": "볼 라인과 큐빅 라인이 하나로 연결된 투라인 레이어드 느낌 반지예요.", "img": "assets/p_56.jpg", "img2": "", "w": 1.98, "p14": "429,000원", "p18": "519,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 57, "no": "57", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "플라워 & 튤립 피어싱", "spec": "플라워 0.32g / 튤립 0.22g · 기성침 6mm · 14K·18K", "desc": "입체 꽃잎 플라워 피어싱과 스톤 포인트 튤립 피어싱 2종이에요.", "img": "assets/p_57.jpg", "img2": "", "w": 0.27, "p14": "79,000원 ~ 89,000원", "p18": "99,000원 ~ 109,000원", "variants": [{"name": "플라워 피어싱", "spec": "흰큐빅 1.1 · 기성침 6mm", "w": 0.32, "p14": "89,000원", "p18": "109,000원", "p24": null, "pSilver": null}, {"name": "튤립 피어싱", "spec": "흰큐빅 0.9 · 기성침 6mm", "w": 0.22, "p14": "79,000원", "p18": "99,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 58, "no": "58", "cat": "silver", "subs": ["목걸이", "팔찌"], "ring": null, "wedding": null, "isNew": false, "name": "실버 × 담수진주 크로스 컬렉션", "spec": "천연 담수진주 × 빈티지 실버 · 목걸이 / 팔찌 4종", "desc": "천연 담수진주에 빈티지 실버 크로스 장식을 더한 목걸이·팔찌 4종이에요. 실버 단일가로 안내해 드려요.", "img": "assets/p_58.jpg", "img2": "", "w": 0, "pSilver": "109,000원 ~ 189,000원", "variants": [{"name": "담수진주 크로스 팔찌", "spec": "실버 + 담수진주", "w": 0, "p14": null, "p18": null, "p24": null, "pSilver": "109,000원"}, {"name": "담수진주 크로스 목걸이", "spec": "실버 + 담수진주", "w": 0, "p14": null, "p18": null, "p24": null, "pSilver": "189,000원"}, {"name": "담수진주 크로스 팔찌 (형제품)", "spec": "실버 + 담수진주", "w": 0, "p14": null, "p18": null, "p24": null, "pSilver": "109,000원"}, {"name": "담수진주 크로스 목걸이 (형제품)", "spec": "실버 + 담수진주", "w": 0, "p14": null, "p18": null, "p24": null, "pSilver": "189,000원"}], "p14": null, "p18": null, "p24": null}, {"id": 59, "no": "59", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "꼬임 레이어드 반지", "spec": "1.67g · 흰큐빅 / 내추럴화이트 · 14K·18K", "desc": "스톤 장식과 세로결 디테일, 입체 물결 꼬임 라인의 투라인 레이어드 반지예요.", "img": "assets/p_59.jpg", "img2": "", "w": 1.67, "p14": "359,000원", "p18": "429,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 60, "no": "60", "cat": "14k18k", "subs": ["귀걸이"], "ring": null, "wedding": null, "isNew": false, "name": "빈티지 링 귀걸이", "spec": "2.7g · 원터치 · 14K·18K", "desc": "중량감 있게 제작한 빈티지 링 모티브 원터치 귀걸이예요.", "img": "assets/p_60.jpg", "img2": "", "w": 2.7, "p14": "559,000원", "p18": "669,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 61, "no": "61", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "신상 링 반지 8종 컬렉션", "spec": "8종 · 1.5g ~ 3.84g · 14K·18K", "desc": "리본·나비·체인 등 다양한 모티브의 신상 반지 8종을 한 번에 소개한 컬렉션이에요. 중량과 디자인에 맞춰 골라 보세요.", "img": "assets/p_61.jpg", "img2": "", "w": 2.8, "p14": "359,000원 ~ 839,000원", "p18": "429,000원 ~ 1,009,000원", "variants": [{"name": "신상 링 반지 1", "spec": "", "w": 2.08, "p14": "429,000원", "p18": "519,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 2", "spec": "", "w": 1.5, "p14": "359,000원", "p18": "429,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 3", "spec": "", "w": 3.43, "p14": "749,000원", "p18": "899,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 4", "spec": "", "w": 3.16, "p14": "669,000원", "p18": "799,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 5", "spec": "", "w": 2.17, "p14": "479,000원", "p18": "579,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 6", "spec": "", "w": 3.47, "p14": "729,000원", "p18": "879,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 7", "spec": "", "w": 3.84, "p14": "839,000원", "p18": "1,009,000원", "p24": null, "pSilver": null}, {"name": "신상 링 반지 8", "spec": "", "w": 3.7, "p14": "759,000원", "p18": "909,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 62, "no": "62", "cat": "14k18k", "subs": ["반지"], "ring": "볼륨", "wedding": null, "isNew": false, "name": "꽈배기 할로우 반지", "spec": "2.7g · 할로우 볼드 구조 · 14K·18K", "desc": "속을 비운 할로우 구조로 2.7g대 중량에 볼드한 볼륨을 낸 꽈배기 반지예요.", "img": "assets/p_62.jpg", "img2": "", "w": 2.7, "p14": "589,000원", "p18": "709,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 63, "no": "63", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "인터로킹 체인 모티브 반지", "spec": "2.3g · 14K·18K", "desc": "유려한 인터로킹 체인 모티브가 돋보이는 반지예요. 데일리로 착용하기 좋은 볼륨감이에요.", "img": "assets/p_63.jpg", "img2": "", "w": 2.3, "p14": "479,000원", "p18": "579,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 64, "no": "64", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": false, "name": "두줄 꼬냑 큐빅 반지", "spec": "2.13g · 꼬냑큐빅 5알 · 내추럴화이트 · 14K·18K", "desc": "꼬냑 큐빅과 내추럴 화이트 스톤을 두 줄로 세팅한 반지예요.", "img": "assets/p_64.jpg", "img2": "", "w": 2.13, "p14": "449,000원", "p18": "539,000원", "variants": [], "p24": null, "pSilver": null}, {"id": 65, "no": "65", "cat": "14k18k", "subs": ["반지"], "ring": "큐빅·스톤", "wedding": null, "isNew": false, "name": "꽃 라운드 스톤 반지 2종", "spec": "4알 1.86g / 5알 1.98g · 흰큐빅 · 14K·18K", "desc": "흰큐빅을 꽃 모양으로 세팅한 라운드 반지 2종이에요.", "img": "assets/p_65.jpg", "img2": "", "w": 1.92, "p14": "399,000원 ~ 429,000원", "p18": "479,000원 ~ 519,000원", "variants": [{"name": "꽃 라운드 스톤 반지 (4알)", "spec": "흰큐빅 2.0 · 1.3", "w": 1.86, "p14": "399,000원", "p18": "479,000원", "p24": null, "pSilver": null}, {"name": "꽃 라운드 스톤 반지 (5알)", "spec": "흰큐빅 2.0 · 1.0", "w": 1.98, "p14": "429,000원", "p18": "519,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 66, "no": "66", "cat": "14k18k", "subs": ["피어싱"], "ring": null, "wedding": null, "isNew": false, "name": "포인트 피어싱 4종 (십자가 · 발바닥 · 하트 · 엑스)", "spec": "0.35g ~ 0.41g · 기성침 6mm · 14K·18K", "desc": "십자가·발바닥·하트·엑스 모티브 포인트 피어싱 4종이에요.", "img": "assets/p_66.jpg", "img2": "", "w": 0.38, "p14": "109,000원 ~ 119,000원", "p18": "129,000원 ~ 139,000원", "variants": [{"name": "십자가 피어싱", "spec": "흰큐빅 · 기성침 6mm", "w": 0.41, "p14": "119,000원", "p18": "139,000원", "p24": null, "pSilver": null}, {"name": "발바닥 피어싱", "spec": "흰큐빅 · 기성침 6mm", "w": 0.35, "p14": "109,000원", "p18": "129,000원", "p24": null, "pSilver": null}, {"name": "하트 피어싱", "spec": "흰큐빅 · 기성침 6mm", "w": 0.39, "p14": "119,000원", "p18": "139,000원", "p24": null, "pSilver": null}, {"name": "엑스 피어싱", "spec": "흰큐빅 · 기성침 6mm", "w": 0.37, "p14": "119,000원", "p18": "139,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 67, "no": "67", "cat": "14k18k", "subs": ["반지"], "ring": "모티브", "wedding": null, "isNew": false, "name": "크로스 반지 2종", "spec": "17알 1.85g / 3알 2.46g · 14K·18K", "desc": "크로스 라인에 내추럴 화이트·꼬냑 스톤을 세팅한 반지 2종이에요.", "img": "assets/p_67.jpg", "img2": "", "w": 2.15, "p14": "529,000원 ~ 589,000원", "p18": "639,000원 ~ 709,000원", "variants": [{"name": "크로스 반지 (17알)", "spec": "내추럴 화이트 스톤 17알", "w": 1.85, "p14": "529,000원", "p18": "639,000원", "p24": null, "pSilver": null}, {"name": "크로스 반지 (3알)", "spec": "꼬냑 스톤 3알 + 내추럴 화이트", "w": 2.46, "p14": "589,000원", "p18": "709,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 68, "no": "68", "cat": "14k18k", "subs": ["목걸이"], "ring": null, "wedding": null, "isNew": false, "name": "스틱 꽈배기 목걸이 2종", "spec": "2알 5.35g / 10알 4.47g · 14K·18K", "desc": "꽈배기 스틱 모티브 목걸이 2종이에요. 메달만 단독 구매도 상담 가능해요.", "img": "assets/p_68.jpg", "img2": "", "w": 5.35, "p14": "979,000원 ~ 1,149,000원", "p18": "1,179,000원 ~ 1,379,000원", "variants": [{"name": "스틱 꽈배기 목걸이 (알 2개)", "spec": "7푼 반짝민줄 · 스톤 2알", "w": 5.35, "p14": "1,149,000원", "p18": "1,379,000원", "p24": null, "pSilver": null}, {"name": "스틱 꽈배기 목걸이 (알 10개)", "spec": "7푼 반짝민줄 · 스톤 10알", "w": 4.47, "p14": "979,000원", "p18": "1,179,000원", "p24": null, "pSilver": null}], "p24": null, "pSilver": null}, {"id": 72, "no": "", "cat": "24k", "subs": ["순금제품들"], "ring": null, "wedding": null, "isNew": false, "name": "백일 · 돌반지 & 돌팔찌 맞춤 제작", "spec": "24K 순금 반돈(1.875g) · 1돈(3.75g) · 무료 각인", "desc": "백일·돌 기념으로 오래 간직할 순금 반지와 팔찌를 맞춤 제작해 드려요. 각인과 사이즈는 상담 후 결정해요.", "img": "", "img2": "", "w": 3.75, "p24": "당일 시세 맞춤 상담", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 73, "no": "", "cat": "24k", "subs": ["순금제품들"], "ring": null, "wedding": null, "isNew": false, "name": "선물용 골드바 · 감사패 (1g ~ 10돈)", "spec": "999.9‰ 포나인 순금 보증서 · 고급 케이스 포장", "desc": "소중한 분께 전하는 순금 선물용 골드바와 감사패예요. 중량과 케이스는 상담 후 결정해요.", "img": "", "img2": "", "w": 3.75, "p24": "당일 시세 맞춤 상담", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 74, "no": "", "cat": "24k", "subs": ["반지"], "ring": null, "wedding": null, "isNew": false, "name": "순금 데일리 컷팅 링", "spec": "24K 순금 1돈(3.75g) · 반돈(1.875g) 주문 가능", "desc": "매일 착용하기 좋은 24K 순금 컷팅 링이에요. 중량과 사이즈는 상담 후 결정해요.", "img": "", "img2": "", "w": 3.75, "p24": "당일 시세 맞춤 상담", "variants": [], "p14": null, "p18": null, "pSilver": null}, {"id": 75, "no": "", "cat": "24k", "subs": ["귀걸이"], "ring": null, "wedding": null, "isNew": false, "name": "24K 순금 귀걸이 맞춤 제작", "spec": "24K 순금 · 볼·원터치 등 상담 제작", "desc": "24K 순금 귀걸이를 취향에 맞게 상담 제작해 드려요.", "img": "", "img2": "", "w": 1.875, "p24": "당일 시세 맞춤 상담", "variants": [], "p14": null, "p18": null, "pSilver": null}];
+
+let currentCat = "all";
+let currentSub = "all";
+let currentRing = "all";
+let searchQuery = "";
+let slideIdx = 0;
+const BASE_GOLD_RATE = 620000;
+let currentGoldRate = Number(localStorage.getItem("gram585_gold_rate")) || BASE_GOLD_RATE;
+const karatPref = {}; // item.id -> "14k" | "18k"
+
+function formatWon(n) {
+  return Math.round(n / 1000) * 1000;
+}
+
+function adjustPriceString(str, weightG, purityFactor) {
+  if (!str || currentGoldRate === BASE_GOLD_RATE) return str;
+  const deltaPerG = (currentGoldRate - BASE_GOLD_RATE) / 3.75;
+  const deltaWon = deltaPerG * weightG * purityFactor;
+  return str.replace(/(\d{1,3}(?:,\d{3})+|\d+)(?=원)/g, match => {
+    const num = parseInt(match.replace(/,/g, ""), 10);
+    if (isNaN(num)) return match;
+    const next = Math.max(10000, formatWon(num + deltaWon));
+    return next.toLocaleString("ko-KR");
+  });
+}
+
+function getItemPrice(item, karat) {
+  if (karat === "24k") return adjustPriceString(item.p24, item.w, 1.0) || "당일 시세 상담";
+  if (karat === "14k") return adjustPriceString(item.p14, item.w, 0.6435) || "";
+  if (karat === "18k") return adjustPriceString(item.p18, item.w, 0.825) || "";
+  if (karat === "silver") return item.pSilver || "";
+  return "";
+}
+
+function getVariantPrice(v, karat) {
+  if (karat === "24k") return adjustPriceString(v.p24, v.w, 1.0) || "";
+  if (karat === "14k") return adjustPriceString(v.p14, v.w, 0.6435) || "";
+  if (karat === "18k") return adjustPriceString(v.p18, v.w, 0.825) || "";
+  if (karat === "silver") return v.pSilver || "";
+  return "";
+}
+
+function badgeText(item) {
+  if (item.isNew) return "NEW";
+  if (item.cat === "24k") return "24K 순금";
+  if (item.cat === "silver") return "실버 · 진주";
+  if (item.wedding) return "WEDDING";
+  return "14K · 18K";
+}
+
+function badgeClass(item) {
+  if (item.isNew) return "new";
+  if (item.cat === "24k") return "gold24";
+  if (item.cat === "silver") return "silver";
+  if (item.wedding) return "wed";
+  return "";
+}
+
+function itemCatLabel(item) {
+  const subLabel = item.subs.map(s => s === "순금제품들" ? "순금 제품들" : s);
+  let label = subLabel.join(" · ");
+  if (item.ring) label += " · " + item.ring;
+  if (item.wedding) label += " · " + item.wedding;
+  return label;
+}
+
+const rateToggleBtn = document.getElementById("rateToggleBtn");
+const rateAdminPanel = document.getElementById("rateAdminPanel");
+const goldRateInput = document.getElementById("goldRateInput");
+const rateBadgeVal = document.getElementById("rateBadgeVal");
+
+function syncRateUi() {
+  rateBadgeVal.textContent = currentGoldRate.toLocaleString("ko-KR");
+  goldRateInput.value = currentGoldRate;
+}
+syncRateUi();
+
+rateToggleBtn.addEventListener("click", () => {
+  rateAdminPanel.style.display = rateAdminPanel.style.display === "none" ? "flex" : "none";
+});
+
+document.getElementById("applyGoldRateBtn").addEventListener("click", () => {
+  const val = parseInt(goldRateInput.value, 10);
+  if (!isNaN(val) && val >= 100000) {
+    currentGoldRate = val;
+    localStorage.setItem("gram585_gold_rate", String(val));
+    syncRateUi();
+    renderGrid();
+  }
+});
+
+document.getElementById("resetGoldRateBtn").addEventListener("click", () => {
+  currentGoldRate = BASE_GOLD_RATE;
+  localStorage.setItem("gram585_gold_rate", String(BASE_GOLD_RATE));
+  syncRateUi();
+  renderGrid();
+});
+
+function csvCell(v) {
+  return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+}
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  const rows = [["번호", "카테고리", "서브카테고리", "상품명", "구성", "기준금값(1돈)", "24K가격", "14K가격", "18K가격", "실버가격"]];
+  ITEMS.forEach(it => {
+    const catLabel = it.cat === "24k" ? "24K 순금" : it.cat === "silver" ? "실버·진주" : "14K·18K";
+    const subLabel = itemCatLabel(it);
+    const list = it.variants && it.variants.length > 1 ? it.variants : [null];
+    list.forEach(varItem => {
+      const rowName = varItem ? `${it.name} - ${varItem.name}` : it.name;
+      let p24 = "", p14 = "", p18 = "", pSilver = "";
+      if (it.cat === "24k") {
+        p24 = varItem ? getVariantPrice(varItem, "24k") : getItemPrice(it, "24k");
+      } else if (it.cat === "silver") {
+        pSilver = varItem ? varItem.pSilver : it.pSilver;
+      } else {
+        p14 = varItem ? getVariantPrice(varItem, "14k") : getItemPrice(it, "14k");
+        p18 = varItem ? getVariantPrice(varItem, "18k") : getItemPrice(it, "18k");
+      }
+      rows.push([it.id, catLabel, csvCell(subLabel), csvCell(rowName), csvCell(varItem ? varItem.name : ""), currentGoldRate, csvCell(p24), csvCell(p14), csvCell(p18), csvCell(pSilver)]);
+    });
+  });
+  const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `gram585_smartstore_prices_${currentGoldRate}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+
+// Hero slider
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".dot");
+const slideCounter = document.getElementById("slideCounter");
+
+function showSlide(n) {
+  slideIdx = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
+  dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+  slideCounter.textContent = `0${slideIdx + 1} / 0${slides.length}`;
+}
+
+document.getElementById("prevSlide").addEventListener("click", () => showSlide(slideIdx - 1));
+document.getElementById("nextSlide").addEventListener("click", () => showSlide(slideIdx + 1));
+dots.forEach(d => d.addEventListener("click", () => showSlide(Number(d.dataset.dot))));
+setInterval(() => showSlide(slideIdx + 1), 5500);
+
+// Navigation & jumps
+function selectCategory(cat) {
+  currentCat = cat;
+  currentSub = "all";
+  currentRing = "all";
+  document.querySelectorAll("#primaryTabs .ptab").forEach(b => {
+    b.classList.toggle("active", b.dataset.cat === cat);
+  });
+  document.querySelectorAll(".desktop-nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.nav === cat);
+  });
+  renderSubChips();
+  renderRingBar();
+  renderGrid();
+}
+
+document.querySelectorAll("#primaryTabs .ptab").forEach(btn => {
+  btn.addEventListener("click", () => selectCategory(btn.dataset.cat));
+});
+
+document.querySelectorAll(".desktop-nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.nav;
+    if (target === "showroom") {
+      document.getElementById("showroom").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    selectCategory(target);
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll("[data-jump]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectCategory(btn.dataset.jump);
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.getElementById("brandHome").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Search
+const searchBar = document.getElementById("searchBar");
+const searchInput = document.getElementById("searchInput");
+document.getElementById("searchToggleBtn").addEventListener("click", () => {
+  searchBar.classList.toggle("open");
+  if (searchBar.classList.contains("open")) searchInput.focus();
+});
+document.getElementById("searchClearBtn").addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  searchBar.classList.remove("open");
+  renderGrid();
+});
+searchInput.addEventListener("input", e => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderGrid();
+});
+
+function renderSubChips() {
+  const wrap = document.getElementById("subChips");
+  const list = SUB_FILTERS[currentCat] || [];
+  wrap.innerHTML = "";
+  list.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "schip" + (item.key === currentSub ? " active" : "");
+    btn.textContent = item.label;
+    btn.addEventListener("click", () => {
+      currentSub = item.key;
+      currentRing = "all";
+      renderSubChips();
+      renderRingBar();
+      renderGrid();
+    });
+    wrap.appendChild(btn);
+  });
+  const note = document.getElementById("weddingNote");
+  note.classList.toggle("show", currentCat === "wedding");
+}
+
+function showRingBar() {
+  return currentSub === "반지" && (currentCat === "14k18k" || currentCat === "all" || currentCat === "new");
+}
+
+function renderRingBar() {
+  const bar = document.getElementById("ringBar");
+  const wrap = document.getElementById("ringChips");
+  bar.classList.toggle("show", showRingBar());
+  wrap.innerHTML = "";
+  if (!showRingBar()) return;
+  RING_STYLES.forEach(rs => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rchip" + (rs.key === currentRing ? " active" : "");
+    btn.textContent = rs.label;
+    btn.addEventListener("click", () => {
+      currentRing = rs.key;
+      renderRingBar();
+      renderGrid();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function matchesCategory(it) {
+  if (currentCat === "all") return true;
+  if (currentCat === "new") return it.isNew;
+  if (currentCat === "24k") return it.cat === "24k";
+  if (currentCat === "14k18k") return it.cat === "14k18k";
+  if (currentCat === "silver") return it.cat === "silver";
+  if (currentCat === "wedding") return !!it.wedding;
+  return true;
+}
+
+function matchesSub(it) {
+  if (currentSub === "all") return true;
+  if (currentCat === "wedding") return it.wedding === currentSub;
+  if (currentCat === "all" || currentCat === "new") {
+    if (currentSub === "new") return it.isNew;
+    if (currentSub === "24k") return it.cat === "24k";
+    if (currentSub === "silver") return it.cat === "silver";
+    if (currentSub === "wedding") return !!it.wedding;
+    return it.subs.indexOf(currentSub) !== -1;
+  }
+  return it.subs.indexOf(currentSub) !== -1;
+}
+
+function getFilteredItems() {
+  return ITEMS.filter(it => {
+    if (!matchesCategory(it)) return false;
+    if (!matchesSub(it)) return false;
+    if (showRingBar() && currentRing !== "all" && it.ring !== currentRing) return false;
+    if (searchQuery) {
+      const variantNames = (it.variants || []).map(v => v.name + " " + (v.spec || "")).join(" ");
+      const hay = `${it.name} ${it.spec} ${it.desc || ""} ${it.subs.join(" ")} ${it.ring || ""} ${it.wedding || ""} ${badgeText(it)} ${variantNames}`.toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const grid = document.getElementById("productGrid");
+  const list = getFilteredItems();
+  document.getElementById("resultCount").textContent = `${list.length}개 상품`;
+  grid.innerHTML = "";
+
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; padding:48px 16px; text-align:center; color:var(--ink-muted); font-size:14px;">조건에 맞는 상품이 없어요.</div>`;
+    return;
+  }
+
+  list.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    const activeK = karatPref[item.id] || "14k";
+
+    const thumbHtml = item.img
+      ? `<img src="${item.img}" alt="${item.name}" loading="lazy">`
+      : `<div class="card-thumb-placeholder">
+           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+             <path d="M14 2L25 11L14 26L3 11L14 2Z" stroke="#9A7B4F" stroke-width="1.5"/>
+           </svg>
+           <span>24K 맞춤 제작</span>
+         </div>`;
+
+    let priceHtml = "";
+    if (item.cat === "24k") {
+      priceHtml = `
+        <div class="karat-box">
+          <div class="price-row">
+            <span class="price-main">${getItemPrice(item, "24k")}</span>
+            <span class="price-alt">24K 순금</span>
+          </div>
+        </div>`;
+    } else if (item.cat === "silver") {
+      priceHtml = `
+        <div class="karat-box">
+          <div class="price-row">
+            <span class="price-main">${getItemPrice(item, "silver")}</span>
+            <span class="price-alt">실버 단일가</span>
+          </div>
+        </div>`;
+    } else {
+      const p14 = getItemPrice(item, "14k");
+      const p18 = getItemPrice(item, "18k");
+      const mainP = activeK === "14k" ? p14 : p18;
+      const altLabel = activeK === "14k" ? `18K ${p18}` : `14K ${p14}`;
+      priceHtml = `
+        <div class="karat-box">
+          <div class="karat-toggle" data-stop>
+            <button type="button" class="kbtn ${activeK === '14k' ? 'active' : ''}" data-id="${item.id}" data-k="14k">14K</button>
+            <button type="button" class="kbtn ${activeK === '18k' ? 'active' : ''}" data-id="${item.id}" data-k="18k">18K</button>
+          </div>
+          <div class="price-row">
+            <span class="price-main">${mainP}</span>
+          </div>
+          <span class="price-alt">${altLabel}</span>
+        </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="card-thumb">
+        ${thumbHtml}
+        <span class="card-badge ${badgeClass(item)}">${badgeText(item)}</span>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${itemCatLabel(item)}</span>
+        <h3 class="card-title">${item.name}</h3>
+        <span class="card-spec">${item.spec}</span>
+        ${priceHtml}
+      </div>
+    `;
+
+    card.querySelectorAll(".kbtn").forEach(kb => {
+      kb.addEventListener("click", e => {
+        e.stopPropagation();
+        karatPref[item.id] = kb.dataset.k;
+        renderGrid();
+      });
+    });
+
+    card.addEventListener("click", () => openModal(item));
+    grid.appendChild(card);
+  });
+}
+
+// Modal
+const detailModal = document.getElementById("detailModal");
+let modalGallery = [];
+let modalGalleryIdx = 0;
+
+function setModalImage(idx) {
+  const modalImg = document.getElementById("modalImg");
+  if (!modalGallery.length) return;
+  modalGalleryIdx = idx;
+  modalImg.src = modalGallery[idx];
+  document.querySelectorAll("#modalThumbs .modal-thumb").forEach((t, i) => t.classList.toggle("active", i === idx));
+}
+
+function openModal(item) {
+  document.getElementById("modalCat").textContent = `${badgeText(item)} · ${itemCatLabel(item)}`;
+  document.getElementById("modalTitle").textContent = item.name;
+  document.getElementById("modalSpec").textContent = item.spec;
+  const descEl = document.getElementById("modalDesc");
+  descEl.textContent = item.desc || "";
+  descEl.style.display = item.desc ? "block" : "none";
+
+  const modalImg = document.getElementById("modalImg");
+  const modalPh = document.getElementById("modalPlaceholder");
+  const thumbsWrap = document.getElementById("modalThumbs");
+  modalGallery = [item.img, item.img2].filter(Boolean);
+  thumbsWrap.innerHTML = "";
+  if (modalGallery.length) {
+    modalImg.style.display = "block";
+    modalPh.style.display = "none";
+    setModalImage(0);
+    if (modalGallery.length > 1) {
+      thumbsWrap.style.display = "flex";
+      modalGallery.forEach((src, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "modal-thumb" + (i === 0 ? " active" : "");
+        b.innerHTML = `<img src="${src}" alt="${item.name} 사진 ${i + 1}">`;
+        b.addEventListener("click", () => setModalImage(i));
+        thumbsWrap.appendChild(b);
+      });
+    } else {
+      thumbsWrap.style.display = "none";
+    }
+  } else {
+    modalImg.style.display = "none";
+    modalPh.style.display = "flex";
+    thumbsWrap.style.display = "none";
+  }
+
+  const pricesBox = document.getElementById("modalPrices");
+  const hasVariants = item.variants && item.variants.length > 0;
+  let html = "";
+
+  if (item.cat === "24k") {
+    html += `
+      <div class="modal-price-line">
+        <span>24K 순금 가격</span>
+        <strong>${getItemPrice(item, "24k")}</strong>
+      </div>
+      <div style="font-size:12px; color:var(--ink-muted);">현재 기준 금시세(${currentGoldRate.toLocaleString("ko-KR")}원/돈) 반영 · 주문 시 당일 시세 안내</div>`;
+  } else if (item.cat === "silver") {
+    html += `
+      <div class="modal-price-line">
+        <span>실버 단일가</span>
+        <strong>${getItemPrice(item, "silver")}</strong>
+      </div>
+      <div style="font-size:12px; color:var(--ink-muted);">14K · 18K 구분 없이 실버·담수진주 단일가로 안내합니다.</div>`;
+  } else {
+    html += `
+      <div class="modal-price-line">
+        <span>14K 가격</span>
+        <strong>${getItemPrice(item, "14k")}</strong>
+      </div>
+      <div class="modal-price-line" style="padding-top:6px; border-top:1px solid var(--line);">
+        <span>18K 가격</span>
+        <strong>${getItemPrice(item, "18k")}</strong>
+      </div>
+      <div style="font-size:12px; color:var(--ink-muted);">현재 기준 금시세(${currentGoldRate.toLocaleString("ko-KR")}원/돈) 반영 · 색상 선택 가능</div>`;
+  }
+
+  if (hasVariants) {
+    html += `<div class="modal-variants"><div class="modal-variants-title">구성 및 가격</div>`;
+    item.variants.forEach(v => {
+      let priceText = "";
+      if (item.cat === "24k") priceText = getVariantPrice(v, "24k");
+      else if (item.cat === "silver") priceText = v.pSilver || "";
+      else priceText = `14K ${getVariantPrice(v, "14k")} · 18K ${getVariantPrice(v, "18k")}`;
+      html += `
+        <div class="variant-row">
+          <div>
+            <div class="v-name">${v.name}</div>
+            <div class="v-spec">${v.spec || ""}</div>
+          </div>
+          <div class="v-price">${priceText}</div>
+        </div>`;
+    });
+    html += `</div>`;
+  }
+
+  pricesBox.innerHTML = html;
+  detailModal.classList.add("open");
+}
+
+document.getElementById("modalClose").addEventListener("click", () => detailModal.classList.remove("open"));
+document.getElementById("modalCloseBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+detailModal.addEventListener("click", e => {
+  if (e.target === detailModal) detailModal.classList.remove("open");
+});
+
+renderSubChips();
+renderRingBar();
+renderGrid();
+</script>
+</body>
+</html>
