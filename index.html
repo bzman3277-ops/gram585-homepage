@@ -7,6 +7,7 @@
 <title>GRAM585 | 부평 순금 · 14K · 18K · 웨딩 주얼리</title>
 <meta name="description" content="인천 부평 100% 예약제 파인 주얼리 쇼룸 GRAM585. 24K 순금, 14K·18K 데일리 주얼리, 웨딩밴드 및 맞춤 상담 안내.">
 <link rel="canonical" href="https://gram585.kr/">
+<link rel="preload" as="image" href="assets/hero/h01.jpg" fetchpriority="high">
 <meta name="theme-color" content="#FAF8F5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GRAM585">
@@ -242,111 +243,85 @@
   }
   .search-input:focus { border-color: var(--ink); }
 
-  /* Full-bleed Hero Slider (Pandagold signature) */
+  /* Full-bleed Hero Slider — 4:5 editorial film (photos carry their own typography) */
   .hero {
     position: relative;
     width: 100%;
-    height: 460px;
+    background: #1B1418;
+  }
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    height: min(125vw, 640px);
     overflow: hidden;
-    background: #3D352E;
+    background: #1B1418;
+    touch-action: pan-y;
   }
   .hero-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 550ms ease;
+    transition: opacity 800ms ease;
     pointer-events: none;
   }
   .hero-slide.active {
     opacity: 1;
     pointer-events: auto;
   }
-  .hero-slide img {
+  /* Blurred full-bleed continuation of the same photo fills the side bars on wide screens */
+  .hero-bg {
+    position: absolute;
+    inset: -8%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(24px) saturate(1.05) brightness(0.72);
+  }
+  /* Sharp 4:5 frame centered — the original poster is never cropped, so its typography stays intact */
+  .hero-frame {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    max-width: 100%;
+    overflow: hidden;
+    display: block;
+    background: #1B1418;
+    box-shadow: 0 0 70px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  .hero-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     display: block;
+    transform-origin: center;
+    will-change: transform;
   }
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(24, 20, 17, 0.56) 0%,
-      rgba(24, 20, 17, 0.28) 52%,
-      rgba(24, 20, 17, 0.14) 100%
-    );
+  .hero-slide.active .hero-frame img { animation: heroDriftA 12s ease-out both; }
+  .hero-slide[data-motion="right"].active .hero-frame img { animation-name: heroDriftB; }
+  .hero-slide[data-motion="still"].active .hero-frame img { animation-name: heroDriftC; }
+  @keyframes heroDriftA { 0% { transform: scale(1); } 100% { transform: scale(1.03); } }
+  @keyframes heroDriftB { 0% { transform: scale(1.03); } 100% { transform: scale(1); } }
+  @keyframes heroDriftC { 0% { transform: scale(1.01); } 100% { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide.active .hero-frame img { animation: none; }
+    .hero-slide { transition: none; }
   }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 1240px;
-    height: 100%;
-    margin: 0 auto;
-    padding: 36px 22px 44px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFFFFF;
-  }
-  .hero-eyebrow {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.86);
-    margin-bottom: 14px;
-  }
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(34px, 6.5vw, 62px);
-    font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.01em;
-    margin: 0 0 14px;
-    max-width: 560px;
-  }
-  .hero-desc {
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.92);
-    margin: 0 0 24px;
-    max-width: 420px;
-  }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    min-width: 176px;
-    height: 46px;
-    padding: 0 18px;
-    background: #FFFFFF;
-    color: #1C1917;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    border-radius: 2px;
-    cursor: pointer;
-    align-self: flex-start;
-    transition: transform 150ms ease, background 150ms ease;
-  }
-  .hero-cta:active { transform: scale(0.98); }
 
   .hero-footer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 18px;
-    z-index: 3;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: rgba(255, 255, 255, 0.85);
+    gap: 12px;
+    height: 46px;
+    padding: 0 max(22px, calc((100vw - 1240px) / 2));
+    background: #1B1418;
+    border-top: 1px solid rgba(212, 180, 122, 0.24);
+    color: rgba(255, 255, 255, 0.86);
     font-size: 11px;
     letter-spacing: 0.12em;
   }
@@ -358,24 +333,27 @@
   .hero-arrow {
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 15px;
-    padding: 6px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 17px;
+    line-height: 1;
+    padding: 6px 4px;
     cursor: pointer;
+    transition: color 160ms ease;
   }
+  .hero-arrow:hover { color: #FFFFFF; }
   .dot {
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.34);
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: width 200ms ease, background 200ms ease;
+    transition: width 220ms ease, background 220ms ease;
   }
   .dot.active {
     width: 22px;
-    background: #FFFFFF;
+    background: var(--champagne);
   }
   .hero-index {
     display: none;
@@ -383,11 +361,12 @@
     gap: 12px;
     font-size: 11px;
     letter-spacing: 0.14em;
+    white-space: nowrap;
   }
   .hero-index-line {
     width: 44px;
     height: 1px;
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.4);
   }
 
   /* 3-Pillar Trust Strip */
@@ -1254,98 +1233,14 @@
   }
   .modal-sale-now { color: var(--wine); }
 
-  /* ================= HERO v2 — 5-slide editorial film ================= */
-  .hero { height: 500px; background: #1B1418; }
-  .hero-slide { transition: opacity 950ms ease; }
-  .hero-slide img { position: absolute; inset: 0; }
-  .hero-content { position: absolute; inset: 0; z-index: 2; height: auto; width: 100%; }
-  .hero-slide.active img { animation: heroKenBurnsA 11s ease-out both; }
-  .hero-slide[data-motion="right"].active img { animation-name: heroKenBurnsB; }
-  .hero-slide[data-motion="still"].active img { animation-name: heroKenBurnsC; }
-  @keyframes heroKenBurnsA {
-    0% { transform: scale(1.05) translate3d(0, 0, 0); }
-    100% { transform: scale(1.16) translate3d(-1.8%, -1.2%, 0); }
-  }
-  @keyframes heroKenBurnsB {
-    0% { transform: scale(1.15) translate3d(-1.6%, 0.9%, 0); }
-    100% { transform: scale(1.04) translate3d(0, 0, 0); }
-  }
-  @keyframes heroKenBurnsC {
-    0% { transform: scale(1.04) translate3d(0.6%, 0.4%, 0); }
-    100% { transform: scale(1.13) translate3d(-0.8%, -0.8%, 0); }
-  }
-  .hero-slide[data-theme="burgundy"] .hero-scrim {
-    background:
-      linear-gradient(90deg, rgba(42, 10, 17, 0.86) 0%, rgba(85, 23, 34, 0.62) 42%, rgba(85, 23, 34, 0.16) 100%),
-      radial-gradient(120% 90% at 86% 10%, rgba(212, 180, 122, 0.22), transparent 60%);
-  }
-  .hero-slide[data-theme="sage"] .hero-scrim {
-    background:
-      linear-gradient(90deg, rgba(36, 44, 34, 0.84) 0%, rgba(110, 127, 107, 0.56) 45%, rgba(110, 127, 107, 0.15) 100%),
-      radial-gradient(120% 90% at 86% 10%, rgba(201, 154, 126, 0.26), transparent 60%);
-  }
-  .hero-slide[data-theme="bluegray"] .hero-scrim {
-    background:
-      linear-gradient(90deg, rgba(26, 36, 46, 0.86) 0%, rgba(111, 134, 155, 0.54) 45%, rgba(111, 134, 155, 0.13) 100%),
-      radial-gradient(120% 90% at 86% 10%, rgba(223, 228, 232, 0.24), transparent 60%);
-  }
-  .hero-eyebrow {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 11px;
-    letter-spacing: 0.34em;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 16px;
-  }
-  .hero-eyebrow::after {
-    content: "";
-    display: block;
-    width: 36px;
-    height: 1px;
-    margin-top: 10px;
-    background: currentColor;
-    opacity: 0.7;
-  }
-  .hero-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    letter-spacing: 0.01em;
-    color: #FFFFFF;
-    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.28);
-  }
-  .hero-desc {
-    font-weight: 300;
-    letter-spacing: 0.01em;
-    color: rgba(255, 255, 255, 0.9);
-  }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    min-width: 176px;
-    height: 44px;
-    padding: 0 16px;
-    background: transparent;
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.62);
-    border-radius: 0;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    align-self: flex-start;
-    cursor: pointer;
-    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
-  }
-  .hero-cta:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.95); }
+  /* ================= HERO — promo card (desktop side bar) & breakpoints ================= */
   .hero-promo {
     position: absolute;
     z-index: 5;
-    right: 22px;
-    top: 26px;
-    width: 244px;
-    padding: 14px 16px 13px;
+    right: 14px;
+    top: 22px;
+    width: 224px;
+    padding: 12px 14px 11px;
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -1362,25 +1257,26 @@
     letter-spacing: 0.3em;
     color: var(--champagne);
   }
-  .hero-promo strong { font-size: 13px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.01em; }
-  .hero-promo .hp-line { font-size: 12px; font-weight: 700; color: var(--champagne); }
-  .hero-promo .hp-sub { font-size: 11px; color: rgba(246, 235, 214, 0.84); line-height: 1.45; }
+  .hero-promo strong { font-size: 12.5px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.01em; }
+  .hero-promo .hp-line { font-size: 11.5px; font-weight: 700; color: var(--champagne); }
+  .hero-promo .hp-sub { font-size: 10.5px; color: rgba(246, 235, 214, 0.84); line-height: 1.45; }
   .hero-promo .hp-cta { margin-top: 4px; font-size: 11px; letter-spacing: 0.12em; color: #FFFFFF; }
 
-  @media (max-width: 767px) {
-    .hero { height: 500px; }
-    .hero-content { padding-top: 36px; }
-    /* 모바일: 상단 슬림 opening-bar 하나만 노출 — 히어로 위 중복 버건디 바 제거 */
+  @media (max-width: 1023px) {
+    /* 모바일·태블릿: 상단 슬림 opening-bar 하나만 노출 — 히어로 위 중복 버건디 카드는 데스크톱 전용 */
     .hero-promo, #heroPromo { display: none !important; }
+  }
+  @media (max-width: 767px) {
     .opening-bar { padding: 6px 10px; font-size: 11px; line-height: 1.4; }
     .opening-bar-inner { gap: 1px 8px; }
     .ob-kicker { display: none; }
     .ob-sub { font-size: 10px; }
+    .hero-dots { gap: 8px; }
   }
 
   /* Responsive Breakpoints */
   @media (min-width: 768px) {
-    .hero { height: 560px; }
+    .hero-stage { height: 640px; }
     .trust-inner { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .packaging-inner { grid-template-columns: 1.1fr 1fr; gap: 32px; }
@@ -1394,8 +1290,11 @@
   @media (min-width: 1024px) {
     .desktop-nav { display: flex; }
     .reserve-pill { display: inline-flex; }
-    .hero { height: 620px; }
     .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-stage { height: 680px; }
   }
 </style>
 <meta name="keywords" content="부평 주얼리, 인천 순금, 24K 순금, 14K 18K 주얼리, 웨딩밴드, 커플링, 예물, 금반지, 금목걸이, 데일리 주얼리, GRAM585, 그램585">
@@ -1454,79 +1353,58 @@
 </div>
 
 <section class="hero" aria-label="브랜드 메인 배너">
-  <div class="hero-slide active" data-slide="0" data-theme="burgundy" data-motion="left">
-    <img src="assets/p_24k_chain.jpg" alt="24K 순금 2돈 체인 목걸이 착용 컷">
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">CHAPTER 01 — PURE GOLD 24K</span>
-      <h1 class="hero-title">Weight<br>of forever.</h1>
-      <p class="hero-desc">변치 않는 24K 순금, 2돈 체인 목걸이. 묵직한 존재감 그대로 오늘의 빛을 담았습니다.</p>
-      <a class="hero-cta" href="#catalog" data-open-item="8">
-        <span>24K 순금 보기</span>
-        <span>↗</span>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-slide active" data-slide="0" data-motion="left">
+      <div class="hero-bg" style="background-image:url('assets/hero/h01.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="1" aria-label="할로우 볼 반지 상품 보기">
+        <img src="assets/hero/h01.jpg" alt="14K·18K 할로우 볼 반지 — 세이지 실크 위에 놓인 골드 비즈 반지" width="1200" height="1500" decoding="async">
       </a>
     </div>
-  </div>
-  <div class="hero-slide" data-slide="1" data-theme="bluegray" data-motion="right">
-    <img src="assets/p_02_2.jpg" alt="에메랄드 컷 & 오벌 컷 링 제품 컷">
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">CHAPTER 02 — THE SOLITAIRE EDIT</span>
-      <p class="hero-title">Two cuts,<br>one light.</p>
-      <p class="hero-desc">에메랄드 컷과 오벌 컷. 손끝에서 빛을 나눠 갖는 두 가지 솔리테어 링을 만나보세요.</p>
-      <a class="hero-cta" href="#catalog" data-open-item="2">
-        <span>에메랄드 · 오벌 컷 링 보기</span>
-        <span>↗</span>
+    <div class="hero-slide" data-slide="1" data-motion="right">
+      <div class="hero-bg" style="background-image:url('assets/hero/h02.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="3" aria-label="24K 하트 컷팅 목걸이 상품 보기">
+        <img src="assets/hero/h02.jpg" alt="24K 순금 1돈 하트 컷팅 목걸이 — 딥 버건디 벨벳을 배경으로 한 착용 컷" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-  </div>
-  <div class="hero-slide" data-slide="2" data-theme="sage" data-motion="still">
-    <img src="assets/p_15.jpg" alt="빈티지 스타 볼 반지 착용 컷">
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">CHAPTER 03 — EVERYDAY GOLD</span>
-      <p class="hero-title">Small stars,<br>every day.</p>
-      <p class="hero-desc">빈티지 스타 볼 반지. 데일리로 밀어올린 골드가 손끝에 작은 별을 남깁니다.</p>
-      <a class="hero-cta" href="#catalog" data-open-item="15">
-        <span>빈티지 스타 볼 반지 보기</span>
-        <span>↗</span>
+    <div class="hero-slide" data-slide="2" data-motion="still">
+      <div class="hero-bg" style="background-image:url('assets/hero/h03.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="2" aria-label="에메랄드 컷 &amp; 오벌 컷 링 상품 보기">
+        <img src="assets/hero/h03.jpg" alt="14K·18K 에메랄드 컷 &amp; 오벌 컷 링 — 블루그레이 마블 위에 세운 솔리테어" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-  </div>
-  <div class="hero-slide" data-slide="3" data-theme="burgundy" data-motion="right">
-    <img src="assets/p_03_2.jpg" alt="24K 순금 하트 컷팅 목걸이 제품 컷">
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">CHAPTER 04 — HEART OF GOLD</span>
-      <p class="hero-title">A heart,<br>cut in gold.</p>
-      <p class="hero-desc">24K 순금 하트 컷팅 목걸이. 단단한 순금을 섬세한 컷팅으로 빚은 프라이빗 셀렉션.</p>
-      <a class="hero-cta" href="#catalog" data-open-item="3">
-        <span>24K 하트 컷팅 목걸이 보기</span>
-        <span>↗</span>
+    <div class="hero-slide" data-slide="3" data-motion="left">
+      <div class="hero-bg" style="background-image:url('assets/hero/h04.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="15" aria-label="빈티지 스타 볼 반지 상품 보기">
+        <img src="assets/hero/h04.jpg" alt="14K·18K 빈티지 스타 볼 반지 — 딥 에메랄드 벨벳 위 화이트·로즈 두 반지" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-  </div>
-  <div class="hero-slide" data-slide="4" data-theme="bluegray" data-motion="left">
-    <img src="assets/p_49.jpg" alt="블링 물고기 반지 착용 컷">
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">CHAPTER 05 — THE BLUE HOUR</span>
-      <p class="hero-title">Blue hour,<br>gold line.</p>
-      <p class="hero-desc">블링 물고기 반지. 데일리 데님에도 빛나는 한 줄의 주얼리로 스타일을 완성해 보세요.</p>
-      <a class="hero-cta" href="#catalog" data-open-item="49">
-        <span>블링 물고기 반지 보기</span>
-        <span>↗</span>
+    <div class="hero-slide" data-slide="4" data-motion="right">
+      <div class="hero-bg" style="background-image:url('assets/hero/h05.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="6" aria-label="플라워 컬렉션 상품 보기">
+        <img src="assets/hero/h05.jpg" alt="14K·18K 플라워 컬렉션 귀걸이 — 세이지 실크 위 골드 플라워 원터치" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-  </div>
+    <div class="hero-slide" data-slide="5" data-motion="still">
+      <div class="hero-bg" style="background-image:url('assets/hero/h06.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="82" aria-label="피어싱 모음전 — 네잎 플라워 스톤 피어싱 상품 보기">
+        <img src="assets/hero/h06.jpg" alt="피어싱 모음전 — 세이지 그린 종이 위 14K·18K 5종 피어싱(네잎 플라워 스톤·플라워 &amp; 튤립·컷팅 잎사귀 &amp; 라인 나비·하트 큐빅·리본 포인트)" width="1200" height="1500" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="hero-slide" data-slide="6" data-motion="left">
+      <div class="hero-bg" style="background-image:url('assets/hero/h07.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="14" aria-label="리본 귀걸이 상품 보기">
+        <img src="assets/hero/h07.jpg" alt="14K·18K 리본 귀걸이 — 딥 버건디 벨벳 금박 프레임 위 리본 원터치" width="1200" height="1500" loading="lazy" decoding="async">
+      </a>
+    </div>
 
-  <a class="hero-promo" id="heroPromo" href="#catalog" aria-label="오픈 기념 즉시할인 안내">
-    <span class="hp-kicker">OPENING EVENT</span>
-    <strong>오픈 기념 전 품목 즉시할인</strong>
-    <span class="hp-line" id="hpRateText">14K·18K 주얼리 5% · 24K 순금 3% 할인</span>
-    <span class="hp-sub">알림받기 2,000원 · 첫구매 3,000원 쿠폰</span>
-    <span class="hp-cta">컬렉션 보기 ↗</span>
-  </a>
+    <a class="hero-promo" id="heroPromo" href="#catalog" aria-label="오픈 기념 즉시할인 안내">
+      <span class="hp-kicker">OPENING EVENT</span>
+      <strong>오픈 기념 전 품목 즉시할인</strong>
+      <span class="hp-line" id="hpRateText">14K·18K 주얼리 5% · 24K 순금 3% 할인</span>
+      <span class="hp-sub">알림받기 2,000원 · 첫구매 3,000원 쿠폰</span>
+      <span class="hp-cta">컬렉션 보기 ↗</span>
+    </a>
+  </div>
 
   <div class="hero-footer">
     <div class="hero-dots">
@@ -1536,12 +1414,14 @@
       <button type="button" class="dot" data-dot="2" aria-label="배너 3"></button>
       <button type="button" class="dot" data-dot="3" aria-label="배너 4"></button>
       <button type="button" class="dot" data-dot="4" aria-label="배너 5"></button>
+      <button type="button" class="dot" data-dot="5" aria-label="배너 6"></button>
+      <button type="button" class="dot" data-dot="6" aria-label="배너 7"></button>
       <button type="button" class="hero-arrow" id="nextSlide" aria-label="다음 배너">›</button>
     </div>
     <div class="hero-index">
       <span>THE ART OF GOLD</span>
       <span class="hero-index-line"></span>
-      <span id="slideCounter">01 / 05</span>
+      <span id="slideCounter">01 / 07</span>
     </div>
   </div>
 </section>
@@ -2107,22 +1987,57 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   a.remove();
 });
 
-// Hero slider
+// Hero slider (7 slides, 6s auto-advance, arrows · dots · touch swipe)
 const slides = document.querySelectorAll(".hero-slide");
 const dots = document.querySelectorAll(".dot");
 const slideCounter = document.getElementById("slideCounter");
+let slideTimer = null;
+let lastHeroSwipe = 0;
 
 function showSlide(n) {
   slideIdx = (n + slides.length) % slides.length;
   slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
   dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
-  slideCounter.textContent = `0${slideIdx + 1} / 0${slides.length}`;
+  if (slideCounter) slideCounter.textContent = `0${slideIdx + 1} / 0${slides.length}`;
+}
+function restartSlideTimer() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => showSlide(slideIdx + 1), 6000);
 }
 
-document.getElementById("prevSlide").addEventListener("click", () => showSlide(slideIdx - 1));
-document.getElementById("nextSlide").addEventListener("click", () => showSlide(slideIdx + 1));
-dots.forEach(d => d.addEventListener("click", () => showSlide(Number(d.dataset.dot))));
-setInterval(() => showSlide(slideIdx + 1), 6000);
+document.getElementById("prevSlide").addEventListener("click", () => { showSlide(slideIdx - 1); restartSlideTimer(); });
+document.getElementById("nextSlide").addEventListener("click", () => { showSlide(slideIdx + 1); restartSlideTimer(); });
+dots.forEach(d => d.addEventListener("click", () => { showSlide(Number(d.dataset.dot)); restartSlideTimer(); }));
+restartSlideTimer();
+
+const heroStage = document.getElementById("heroStage");
+if (heroStage) {
+  let swipeX = null, swipeY = null;
+  heroStage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) { swipeX = null; return; }
+    swipeX = e.touches[0].clientX;
+    swipeY = e.touches[0].clientY;
+  }, { passive: true });
+  heroStage.addEventListener("touchend", (e) => {
+    if (swipeX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - swipeX;
+    const dy = t.clientY - swipeY;
+    swipeX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      lastHeroSwipe = Date.now();
+      showSlide(slideIdx + (dx < 0 ? 1 : -1));
+      restartSlideTimer();
+    }
+  }, { passive: true });
+  // a swipe must not also fire the slide's product link
+  heroStage.addEventListener("click", (e) => {
+    if (Date.now() - lastHeroSwipe < 400) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+}
 
 // Navigation & jumps
 function selectCategory(cat) {
