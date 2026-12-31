@@ -1,0 +1,49 @@
+{
+  "id": "/",
+  "name": "GRAM585 그램585",
+  "short_name": "GRAM585",
+  "description": "부평 파인주얼리 그램585 — 14K·18K·24K 순금 주얼리, 카카오톡 실시간 사진 상담, 100% 예약제 쇼룸.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a1012",
+  "theme_color": "#551722",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "실시간 사진 상담 · Q&A",
+      "short_name": "상담 · Q&A",
+      "description": "카카오톡 오픈채팅으로 실시간 사진 상담 · 자주 묻는 질문",
+      "url": "/#consult",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
