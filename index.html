@@ -8,7 +8,7 @@
 <meta name="description" content="실측 중량 정찰제 파인주얼리 그램585. 오픈 기념 14K·18K 5% · 순금 3% 할인, 보증서·시그니처 패키지 출고. 인천 부평 100% 예약제 쇼룸.">
 <meta name="application-name" content="GRAM585">
 <link rel="canonical" href="https://gram585.kr/">
-<link rel="preload" as="image" href="assets/hero/h01.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/h06.jpg" fetchpriority="high">
 <meta name="theme-color" content="#551722">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GRAM585">
@@ -1360,96 +1360,8 @@
     flex-shrink: 0;
   }
   .consult-fab .cf-label { white-space: nowrap; }
-  body.install-open .consult-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
-  body.install-open .site-footer { padding-bottom: calc(106px + env(safe-area-inset-bottom)); }
-
-  /* PWA 앱 설치 — 하단 슬림 바 */
-  .install-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 58;
-    display: none;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, #4A131E 0%, #2E0B13 100%);
-    border-top: 1px solid rgba(212, 180, 122, 0.62);
-    color: #F6EBD6;
-    box-shadow: 0 -10px 28px rgba(28, 10, 14, 0.28);
-  }
-  .install-bar.show { display: flex; animation: ibRise 320ms ease both; }
-  @keyframes ibRise {
-    from { transform: translateY(100%); opacity: 0.65; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .ib-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    border: 1px solid rgba(212, 180, 122, 0.55);
-    flex-shrink: 0;
-    display: block;
-  }
-  .ib-text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    line-height: 1.25;
-  }
-  .ib-text strong {
-    font-size: 13px;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .ib-text span {
-    font-size: 10.5px;
-    color: rgba(246, 235, 214, 0.78);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .ib-btn {
-    height: 34px;
-    padding: 0 15px;
-    border: none;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #EBD2A0 0%, #C9A467 100%);
-    color: #3A0F18;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  }
-  .ib-btn:active { transform: scale(0.97); }
-  .ib-close {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: rgba(246, 235, 214, 0.72);
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
   @media (prefers-reduced-motion: reduce) {
-    .install-bar.show { animation: none; }
     .consult-fab { transition: none; }
-  }
-  @media (min-width: 768px) {
-    .install-bar { justify-content: center; gap: 14px; padding-left: 20px; padding-right: 20px; }
-    .ib-text { flex: 0 1 auto; }
-    .ib-text span { white-space: normal; }
   }
 
   /* 상담 · Q&A 모달 (모바일 바텀시트 / 데스크톱 센터 시트) */
@@ -1702,123 +1614,6 @@
     letter-spacing: 0.01em;
   }
 
-  /* 앱 설치 안내 모달 (iOS 공유 버튼 / 크롬 메뉴) */
-  .pwa-guide-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 72;
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    background: rgba(20, 12, 14, 0.6);
-  }
-  .pwa-guide-backdrop.open { display: flex; }
-  .pwa-guide {
-    width: 100%;
-    max-width: 430px;
-    background: linear-gradient(180deg, #FFFDFA 0%, #FAF5EE 100%);
-    border: 1px solid rgba(212, 180, 122, 0.58);
-    border-bottom: none;
-    border-radius: 20px 20px 0 0;
-    padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-height: 88vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    box-shadow: 0 -18px 50px rgba(28, 10, 14, 0.32);
-  }
-  @media (min-width: 768px) {
-    .pwa-guide-backdrop { align-items: center; padding: 24px; }
-    .pwa-guide { border-radius: 18px; border-bottom: 1px solid rgba(212, 180, 122, 0.58); }
-  }
-  .pwa-guide-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .pwa-guide-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .pwa-steps { display: grid; gap: 8px; }
-  .pwa-step {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 12px 13px;
-    border-radius: 12px;
-    border: 1px solid #E6D9C3;
-    background: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--ink);
-    word-break: keep-all;
-  }
-  .pwa-step .n {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #551722;
-    color: #EBD2A0;
-    font-family: var(--font-serif);
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .pwa-step .ic { flex-shrink: 0; color: #9A7B4F; display: inline-flex; }
-  .pwa-step strong { color: var(--wine); font-weight: 700; }
-  .pwa-guide-note { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-muted); word-break: keep-all; }
-
-  /* 앱 설치 가이드 — 인앱 브라우저(카톡·인스타·네이버 등) 안내 + 브라우저별 설치 경로 */
-  .pwa-inapp {
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-    padding: 13px 13px 12px;
-    border-radius: 14px;
-    background: #FBF1E3;
-    border: 1px solid #E2C79B;
-  }
-  .pwa-inapp.show { display: flex; }
-  .pwa-inapp-lead {
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.45;
-    color: #551722;
-    word-break: keep-all;
-  }
-  .pwa-inapp-lead .ia-ic { flex-shrink: 0; width: 16px; height: 16px; margin-top: 1px; color: #B0421E; }
-  .pwa-inapp-lead strong { font-weight: 800; color: #8C1220; }
-  .pwa-browser { display: none; flex-direction: column; gap: 7px; }
-  .pwa-browser.show { display: flex; }
-  .pwa-browser-head {
-    display: flex; align-items: center; gap: 6px;
-    padding: 0 2px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
-    color: #8A6A36;
-  }
-  .pwa-browser-head::before {
-    content: ""; width: 5px; height: 5px; transform: rotate(45deg);
-    background: #D4B47A; border-radius: 1px; flex-shrink: 0;
-  }
-  .pwa-browser-now {
-    margin-left: auto;
-    font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
-    color: #3E170F; background: #E7C98F;
-    border-radius: 999px; padding: 2px 8px;
-  }
-  .pwa-browser-now[hidden] { display: none; }
 
 
   /* ===== GRAM585 사이즈 가이드 — 자체 호스팅 서브셋 폰트 (SG 전용 별칭, 사이트 다른 영역 영향 없음) ===== */
@@ -2616,28 +2411,28 @@
 
 <section class="hero" aria-label="브랜드 메인 배너">
   <div class="hero-stage" id="heroStage">
-    <div class="hero-slide active" data-slide="0" data-motion="left">
-      <div class="hero-bg" style="background-image:url('assets/hero/h01.jpg')" aria-hidden="true"></div>
-      <a class="hero-frame" href="#catalog" data-open-item="1" aria-label="할로우 볼 반지 상품 보기">
-        <img src="assets/hero/h01.jpg" alt="14K·18K 할로우 볼 반지 — 세이지 실크 위에 놓인 골드 비즈 반지" width="1200" height="1500" decoding="async">
+    <div class="hero-slide active" data-slide="0" data-motion="still">
+      <div class="hero-bg" style="background-image:url('assets/hero/h06.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="82" aria-label="피어싱 모음전 — 네잎 플라워 스톤 피어싱 상품 보기">
+        <img src="assets/hero/h06.jpg" alt="피어싱 모음전 — 세이지 그린 종이 위 14K·18K 5종 피어싱(네잎 플라워 스톤·플라워 &amp; 튤립·컷팅 잎사귀 &amp; 라인 나비·하트 큐빅·리본 포인트)" width="1200" height="1500" fetchpriority="high" decoding="async">
       </a>
     </div>
-    <div class="hero-slide" data-slide="1" data-motion="right">
+    <div class="hero-slide" data-slide="1" data-motion="left">
+      <div class="hero-bg" style="background-image:url('assets/hero/h01.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="1" aria-label="할로우 볼 반지 상품 보기">
+        <img src="assets/hero/h01.jpg" alt="14K·18K 할로우 볼 반지 — 세이지 실크 위에 놓인 골드 비즈 반지" width="1200" height="1500" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="hero-slide" data-slide="2" data-motion="right">
       <div class="hero-bg" style="background-image:url('assets/hero/h02.jpg')" aria-hidden="true"></div>
       <a class="hero-frame" href="#catalog" data-open-item="3" aria-label="24K 하트 컷팅 목걸이 상품 보기">
         <img src="assets/hero/h02.jpg" alt="24K 순금 1돈 하트 컷팅 목걸이 — 딥 버건디 벨벳을 배경으로 한 착용 컷" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-    <div class="hero-slide" data-slide="2" data-motion="still">
+    <div class="hero-slide" data-slide="3" data-motion="still">
       <div class="hero-bg" style="background-image:url('assets/hero/h03.jpg')" aria-hidden="true"></div>
       <a class="hero-frame" href="#catalog" data-open-item="2" aria-label="에메랄드 컷 &amp; 오벌 컷 링 상품 보기">
         <img src="assets/hero/h03.jpg" alt="14K·18K 에메랄드 컷 &amp; 오벌 컷 링 — 블루그레이 마블 위에 세운 솔리테어" width="1200" height="1500" loading="lazy" decoding="async">
-      </a>
-    </div>
-    <div class="hero-slide" data-slide="3" data-motion="left">
-      <div class="hero-bg" style="background-image:url('assets/hero/h04.jpg')" aria-hidden="true"></div>
-      <a class="hero-frame" href="#catalog" data-open-item="15" aria-label="빈티지 스타 볼 반지 상품 보기">
-        <img src="assets/hero/h04.jpg" alt="14K·18K 빈티지 스타 볼 반지 — 딥 에메랄드 벨벳 위 화이트·로즈 두 반지" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
     <div class="hero-slide" data-slide="4" data-motion="right">
@@ -2646,19 +2441,18 @@
         <img src="assets/hero/h05.jpg" alt="14K·18K 플라워 컬렉션 귀걸이 — 세이지 실크 위 골드 플라워 원터치" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-    <div class="hero-slide" data-slide="5" data-motion="still">
-      <div class="hero-bg" style="background-image:url('assets/hero/h06.jpg')" aria-hidden="true"></div>
-      <a class="hero-frame" href="#catalog" data-open-item="82" aria-label="피어싱 모음전 — 네잎 플라워 스톤 피어싱 상품 보기">
-        <img src="assets/hero/h06.jpg" alt="피어싱 모음전 — 세이지 그린 종이 위 14K·18K 5종 피어싱(네잎 플라워 스톤·플라워 &amp; 튤립·컷팅 잎사귀 &amp; 라인 나비·하트 큐빅·리본 포인트)" width="1200" height="1500" loading="lazy" decoding="async">
+    <div class="hero-slide" data-slide="5" data-motion="right">
+      <div class="hero-bg" style="background-image:url('assets/hero/h08_piercing_burgundy.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="149" aria-label="피어싱 모음전 — 하트 큐빅 피어싱 상품 보기">
+        <img src="assets/hero/h08_piercing_burgundy.jpg" alt="피어싱 모음전 — 딥 버건디 벨벳 위 14K·18K 5종 피어싱(하트 &amp; 리본·매듭·나비 &amp; 물고기·포인트 주얼리·하트 큐빅)" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
     <div class="hero-slide" data-slide="6" data-motion="left">
-      <div class="hero-bg" style="background-image:url('assets/hero/h07.jpg')" aria-hidden="true"></div>
-      <a class="hero-frame" href="#catalog" data-open-item="14" aria-label="리본 귀걸이 상품 보기">
-        <img src="assets/hero/h07.jpg" alt="14K·18K 리본 귀걸이 — 딥 버건디 벨벳 금박 프레임 위 리본 원터치" width="1200" height="1500" loading="lazy" decoding="async">
+      <div class="hero-bg" style="background-image:url('assets/hero/h04.jpg')" aria-hidden="true"></div>
+      <a class="hero-frame" href="#catalog" data-open-item="15" aria-label="빈티지 스타 볼 반지 상품 보기">
+        <img src="assets/hero/h04.jpg" alt="14K·18K 빈티지 스타 볼 반지 — 딥 에메랄드 벨벳 위 화이트·로즈 두 반지" width="1200" height="1500" loading="lazy" decoding="async">
       </a>
     </div>
-
     <a class="hero-promo" id="heroPromo" href="#catalog" aria-label="오픈 기념 즉시할인 안내">
       <span class="hp-kicker">OPENING EVENT</span>
       <strong>오픈 기념 전 품목 즉시할인</strong>
@@ -3461,16 +3255,6 @@
   <span class="cf-spark" aria-hidden="true"></span><span class="cf-label">상담 · Q&amp;A</span>
 </button>
 
-<!-- PWA 앱 설치 슬림 바 (Chrome beforeinstallprompt / 모바일 화면 · iOS Safari) -->
-<div class="install-bar" id="installBar" role="region" aria-label="GRAM585 앱 설치">
-  <img class="ib-icon" src="assets/icon-192.png" alt="" width="36" height="36">
-  <div class="ib-text">
-    <strong>GRAM585 앱 설치</strong>
-    <span>홈 화면에 추가하고 한 번에 열어 보세요</span>
-  </div>
-  <button type="button" class="ib-btn" id="installBarBtn">설치</button>
-  <button type="button" class="ib-close" id="installBarClose" aria-label="설치 안내 닫기">×</button>
-</div>
 
 <!-- 상담 · Q&A 모달 -->
 <div class="qa-backdrop" id="qaModal" role="dialog" aria-modal="true" aria-labelledby="qaTitle">
@@ -3563,109 +3347,6 @@
   </div>
 </div>
 
-<!-- 앱 설치 가이드 모달 (iOS Safari 공유 버튼 / 크롬 메뉴) -->
-<div class="pwa-guide-backdrop" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle">
-  <div class="pwa-guide">
-    <div class="pwa-guide-top">
-      <div>
-        <span class="qa-kicker">HOME SCREEN APP</span>
-        <h3 class="pwa-guide-title" id="pwaGuideTitle">GRAM585를 홈 화면에 추가</h3>
-      </div>
-      <button type="button" class="modal-close" id="pwaGuideClose" aria-label="닫기">×</button>
-    </div>
-    <div class="pwa-inapp" id="pwaGuideInApp">
-      <p class="pwa-inapp-lead">
-        <svg class="ia-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L22 20 H2 Z"/><path d="M12 9.5 v4.5"/><circle cx="12" cy="16.9" r="0.9" fill="currentColor" stroke="none"/></svg>
-        <span>카톡·인스타·앱 안에서 열면 <strong>'앱 설치' 버튼이 보이지 않아요</strong></span>
-      </p>
-      <div class="pwa-steps" id="pwaInAppAndroid">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>오른쪽 위 <strong>⋮</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'삼성 브라우저에서 열기'</strong> 또는 <strong>'다른 브라우저로 열기'</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">3</span>
-          <span>열린 브라우저에서 아래 방법으로 <strong>홈 화면에 추가</strong></span>
-        </div>
-      </div>
-      <div class="pwa-steps" id="pwaInAppIos" style="display:none;">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>하단 <strong>공유 버튼(□↑)</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'Safari에서 열기'</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">3</span>
-          <span>Safari에서 아래 방법으로 <strong>홈 화면에 추가</strong></span>
-        </div>
-      </div>
-    </div>
-    <div class="pwa-browser" id="pwaGuideSamsung">
-      <div class="pwa-browser-head"><span>삼성 브라우저</span><span class="pwa-browser-now" hidden>지금 이 브라우저</span></div>
-      <div class="pwa-steps">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>하단 <strong>≡</strong> (메뉴) 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'현재 페이지 추가'</strong> → <strong>'홈 화면'</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">3</span>
-          <span>주소창의 <strong>↓ 설치 아이콘</strong>을 눌러도 돼요</span>
-        </div>
-      </div>
-    </div>
-    <div class="pwa-browser" id="pwaGuideChrome">
-      <div class="pwa-browser-head"><span>크롬 (Android)</span><span class="pwa-browser-now" hidden>지금 이 브라우저</span></div>
-      <div class="pwa-steps">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>오른쪽 위 <strong>⋮</strong> 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'앱 설치'</strong> (또는 <strong>'홈 화면에 추가'</strong>) 누르기</span>
-        </div>
-      </div>
-    </div>
-    <div class="pwa-browser" id="pwaGuideIos">
-      <div class="pwa-browser-head"><span>사파리 (iPhone)</span><span class="pwa-browser-now" hidden>지금 이 브라우저</span></div>
-      <div class="pwa-steps">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>하단 공유 버튼(<strong>□↑</strong>) 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'홈 화면에 추가'</strong> → <strong>'추가'</strong> 누르기</span>
-        </div>
-      </div>
-    </div>
-    <div class="pwa-browser" id="pwaGuideGeneric">
-      <div class="pwa-browser-head"><span>기타 브라우저 · PC</span></div>
-      <div class="pwa-steps">
-        <div class="pwa-step">
-          <span class="n">1</span>
-          <span>주소창 오른쪽의 <strong>설치 아이콘</strong> 또는 브라우저 메뉴(<strong>⋮</strong>) 누르기</span>
-        </div>
-        <div class="pwa-step">
-          <span class="n">2</span>
-          <span><strong>'앱 설치'</strong> 또는 <strong>'홈 화면에 추가'</strong> 선택하기</span>
-        </div>
-      </div>
-    </div>
-    <p class="pwa-guide-note">홈 화면에 추가하면 앱처럼 한 번에 열 수 있어요. 주소창과 브라우저 메뉴 없이 GRAM585만 깔끔하게 보입니다.</p>
-  </div>
-</div>
 
 <script>
 const SUB_FILTERS = {
@@ -4558,16 +4239,9 @@ updateOpeningUi();
 renderGrid();
 </script>
 <script>
-/* ================= GRAM585 PWA 앱 설치 · 상담 · Q&A ================= */
+/* ================= GRAM585 상담 · Q&A · 서비스워커 ================= */
 (function () {
   "use strict";
-
-  var LS_DISMISS = "gram585_pwa_install_dismissed_v1";
-  var LS_INSTALLED = "gram585_pwa_installed_v1";
-  var DISMISS_DAYS = 14;
-
-  function lsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
-  function lsSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
 
   /* ---------- Service worker (앱 셸만 캐시, HTML·가격·상품 사진은 항상 network) ---------- */
   if ("serviceWorker" in navigator) {
@@ -4620,147 +4294,10 @@ renderGrid();
   window.addEventListener("hashchange", qaFromHash);
   qaFromHash();
 
-  /* ---------- PWA 앱 설치 ---------- */
-  var installBar = document.getElementById("installBar");
-  var installBtn = document.getElementById("installBarBtn");
-  var installClose = document.getElementById("installBarClose");
-  var guide = document.getElementById("pwaGuide");
-  var guideClose = document.getElementById("pwaGuideClose");
-  var deferredPrompt = null;
-  var barShown = false;
-
-  // 인앱 브라우저(카톡·인스타·네이버 등)에서는 설치 버튼이 없으니, 여는 방법 안내로 안내 문구를 바꿔 둔다
-  if (installBar && isInAppBrowser()) {
-    var ibSub = installBar.querySelector(".ib-text span");
-    if (ibSub) ibSub.textContent = "앱 안에선 설치 버튼이 없어요 · 여는 방법 보기";
-    if (installBtn) installBtn.textContent = "방법 보기";
-  }
-
-  function isStandalone() {
-    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-  }
-  function isIOS() {
-    var ua = window.navigator.userAgent || "";
-    return /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-  }
-  function isSmallScreen() { return !!(window.matchMedia && window.matchMedia("(max-width: 767px)").matches); }
-  function dismissedRecently() {
-    if (lsGet(LS_INSTALLED) === "1") return true;
-    var t = Number(lsGet(LS_DISMISS) || 0);
-    return !!t && (Date.now() - t) < DISMISS_DAYS * 86400000;
-  }
-  function showInstallBar() {
-    if (!installBar || barShown) return;
-    if (isStandalone() || dismissedRecently()) return;
-    barShown = true;
-    installBar.classList.add("show");
-    document.body.classList.add("install-open");
-  }
-  function hideInstallBar() {
-    if (!installBar) return;
-    barShown = false;
-    installBar.classList.remove("show");
-    document.body.classList.remove("install-open");
-  }
-  function isInAppBrowser() {
-    var u = window.navigator.userAgent || "";
-    return /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(|NAVER |;\s*wv\)|\bwv\b|DaumApps|BAND\/|EverytimeApp|inapp/i.test(u);
-  }
-  function isSamsungBrowser() { return /SamsungBrowser/i.test(window.navigator.userAgent || ""); }
-  function isAndroidChrome() {
-    var u = window.navigator.userAgent || "";
-    return /Android/i.test(u) && /Chrome\//i.test(u) && !/SamsungBrowser|EdgA|OPR\//i.test(u);
-  }
-  function setGuideBlock(id, on, isCurrent) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.classList.toggle("show", !!on);
-    var now = el.querySelector(".pwa-browser-now");
-    if (now) now.hidden = !isCurrent;
-  }
-  function openGuide() {
-    if (!guide) return;
-    var inApp = isInAppBrowser();
-    var ios = isIOS();
-    var samsung = !inApp && !ios && isSamsungBrowser();
-    var chrome = !inApp && !ios && isAndroidChrome();
-
-    // 1) 인앱 브라우저(카톡·인스타·네이버 등) 맨 위 안내
-    var inAppBox = document.getElementById("pwaGuideInApp");
-    if (inAppBox) inAppBox.classList.toggle("show", inApp);
-    var iaAndroid = document.getElementById("pwaInAppAndroid");
-    var iaIos = document.getElementById("pwaInAppIos");
-    if (iaAndroid) iaAndroid.style.display = ios ? "none" : "grid";
-    if (iaIos) iaIos.style.display = ios ? "grid" : "none";
-
-    // 2) 브라우저별 설치 경로 — 인앱이면 OS에 맞는 외부 브라우저 경로를 모두, 아니면 지금 브라우저 것만
-    var showSamsung, showChrome, showIos, showGeneric;
-    if (inApp) { showSamsung = !ios; showChrome = !ios; showIos = ios; showGeneric = false; }
-    else if (ios) { showSamsung = false; showChrome = false; showIos = true; showGeneric = false; }
-    else if (samsung) { showSamsung = true; showChrome = false; showIos = false; showGeneric = false; }
-    else if (chrome) { showSamsung = false; showChrome = true; showIos = false; showGeneric = false; }
-    else { showSamsung = false; showChrome = false; showIos = false; showGeneric = true; }
-    setGuideBlock("pwaGuideSamsung", showSamsung, samsung);
-    setGuideBlock("pwaGuideChrome", showChrome, chrome);
-    setGuideBlock("pwaGuideIos", showIos, !inApp && ios);
-    setGuideBlock("pwaGuideGeneric", showGeneric, false);
-
-    guide.classList.add("open");
-    var sheetEl = guide.querySelector(".pwa-guide");
-    if (sheetEl) sheetEl.scrollTop = 0;
-  }
-  function closeGuide() { if (guide) guide.classList.remove("open"); }
-
-  if (guideClose) guideClose.addEventListener("click", closeGuide);
-  if (guide) guide.addEventListener("click", function (e) { if (e.target === guide) closeGuide(); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (guide && guide.classList.contains("open")) closeGuide();
-    else if (qaModal && qaModal.classList.contains("open")) closeQa();
+    if (qaModal && qaModal.classList.contains("open")) closeQa();
   });
-
-  // 크롬·엣지·삼성인터넷: beforeinstallprompt 캡처 → 네이티브 설치 프롬프트
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    showInstallBar();
-  });
-  window.addEventListener("appinstalled", function () {
-    deferredPrompt = null;
-    lsSet(LS_INSTALLED, "1");
-    hideInstallBar();
-    closeGuide();
-  });
-
-  if (installBtn) {
-    installBtn.addEventListener("click", function () {
-      if (deferredPrompt) {
-        var p = deferredPrompt;
-        deferredPrompt = null;
-        try {
-          p.prompt();
-          Promise.resolve(p.userChoice).then(function (choice) {
-            if (choice && choice.outcome === "accepted") lsSet(LS_INSTALLED, "1");
-          }).catch(function () {});
-        } catch (e) {}
-        hideInstallBar();
-        return;
-      }
-      // 아이폰 사파리(공유 버튼 2줄 안내) 또는 프롬프트 미지원 브라우저(메뉴 안내)
-      openGuide();
-    });
-  }
-  if (installClose) {
-    installClose.addEventListener("click", function () {
-      lsSet(LS_DISMISS, String(Date.now()));
-      hideInstallBar();
-    });
-  }
-
-  // 모바일 화면(아이폰 사파리 포함)에서는 로드 후 잠시 뒤 설치 안내 바를 조용히 띄움
-  if (!isStandalone() && !dismissedRecently() && (isIOS() || isSmallScreen())) {
-    window.setTimeout(showInstallBar, 1200);
-  }
 })();
 </script>
 </body>
