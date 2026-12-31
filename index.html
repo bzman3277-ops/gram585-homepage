@@ -2708,7 +2708,7 @@
       <span class="trust-num">03</span>
       <div class="trust-copy">
         <strong>선물 같은 GRAM585 패키지</strong>
-        <span>쇼핑백 · 쥬얼리 박스 · 린넨 파우치 · 품질보증서 포장</span>
+        <span>제품·구성에 맞춘 선별 포장 · 품질보증서 동봉</span>
       </div>
     </div>
   </div>
@@ -2717,27 +2717,12 @@
 <main class="catalog-section" id="catalog">
   <div class="section-head">
     <span class="section-kicker">COLLECTION</span>
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-      <h2 class="section-title">카테고리별 주얼리</h2>
-      <button type="button" id="rateToggleBtn" style="border:1px solid var(--line); background:var(--surface); color:var(--ink-sub); font-size:12px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer;">
-        기준 금시세 <span id="rateBadgeVal">620,000</span>원/돈 · 시세 조정
-      </button>
-    </div>
+    <h2 class="section-title">카테고리별 주얼리</h2>
     <p class="section-sub">14K · 18K 제품은 카드 안의 버튼으로 함량별 가격을 바로 바꿔 볼 수 있어요. 실버·진주 라인은 실버 단일가로 안내해 드려요.</p>
   </div>
 
   <div id="rateAdminPanel" style="display:none; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:16px; margin-bottom:18px; gap:12px; flex-direction:column;">
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <strong style="font-size:14px;">금시세 일괄 연동 (관리자)</strong>
-      <span style="font-size:12px; color:var(--ink-muted);">1돈(3.75g) 기준 시세를 바꾸면 24K·18K·14K 전 품목이 자동 계산됩니다. (실버·진주는 제외)</span>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-      <input type="number" id="goldRateInput" value="620000" step="1000" style="height:40px; width:150px; padding:0 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:14px; font-weight:600;">
-      <button type="button" id="applyGoldRateBtn" class="btn-primary" style="height:40px; padding:0 14px;">전 품목 일괄 적용</button>
-      <button type="button" id="resetGoldRateBtn" class="btn-secondary" style="height:40px; padding:0 12px;">기본값(62만)</button>
-      <button type="button" id="exportCsvBtn" class="btn-secondary" style="height:40px; padding:0 12px;">스마트스토어용 CSV</button>
-    </div>
-    <div style="border-top:1px solid var(--line); padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
         <strong style="font-size:14px;">오픈 기념 즉시할인 이벤트 (관리자)</strong>
         <span style="font-size:12px; color:var(--ink-muted);">켜면 상단 배너 · 히어로 안내 · 상품 카드·상세의 할인 표시가 함께 켜지고 꺼집니다. (스마트스토어 즉시할인과 같은 계산)</span>
@@ -2755,6 +2740,9 @@
         <button type="button" id="applyOpeningBtn" class="btn-primary" style="height:36px; padding:0 14px;">이벤트 적용</button>
         <button type="button" id="resetOpeningBtn" class="btn-secondary" style="height:36px; padding:0 12px;">기본값(5% / 3%)</button>
         <span id="openingStatus" style="font-size:12px; color:var(--ink-muted);"></span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" id="exportCsvBtn" class="btn-secondary" style="height:36px; padding:0 12px;">스마트스토어용 CSV</button>
       </div>
     </div>
   </div>
@@ -3319,18 +3307,16 @@
 
   <div class="packaging-inner" id="packaging">
     <div class="packaging-media">
-      <img src="assets/packaging-set.png" alt="GRAM585 쇼핑백 · 블러시 핑크 쥬얼리 박스 · 린넨 파우치 · 품질보증서 · 제품 정보 카드 패키지">
+      <img src="assets/packaging-set.png" alt="GRAM585 패키지 연출 예시 — 쇼핑백 · 블러시 핑크 쥬얼리 박스 · 린넨 파우치 · 품질보증서 · 제품 정보 카드">
     </div>
     <div class="packaging-copy">
       <span class="section-kicker">PACKAGING PROMISE</span>
       <h2 class="section-title">선물처럼, 안전하게</h2>
-      <p>모든 GRAM585 주얼리는 하나하나 정성껏 포장해 선물 같은 마음으로 전해드려요. 소중한 분께 드리는 선물이라면 메시지 카드도 함께 넣어 드립니다.</p>
+      <p>GRAM585 패키지는 제품·구성에 맞춰 정성껏 선별하여 포장해 발송드립니다. 모든 제품에 GRAM585 품질보증서와 함량·중량이 적힌 제품 정보 카드를 동봉해 드려요.</p>
+      <p style="font-size:12px; color:var(--ink-muted); line-height:1.6;">사진은 패키지 연출 예시이며, 쇼핑백·쥬얼리 박스·린넨 파우치 등 모든 구성품이 함께 제공되지 않을 수 있습니다. 선물용 메시지 카드가 필요하시면 말씀해 주세요.</p>
       <ul class="pack-list">
-        <li><span>01</span>GRAM585 쇼핑백 (블러시 핑크 리본)</li>
-        <li><span>02</span>블러시 핑크 쥬얼리 박스</li>
-        <li><span>03</span>GRAM585 린넨 파우치</li>
-        <li><span>04</span>품질보증서 (QUALITY WARRANTY)</li>
-        <li><span>05</span>제품 정보 카드 (함량 · 중량 기재)</li>
+        <li><span>01</span>품질보증서 (QUALITY WARRANTY)</li>
+        <li><span>02</span>제품 정보 카드 (함량 · 중량 기재)</li>
       </ul>
     </div>
   </div>
@@ -3391,7 +3377,7 @@
       <span>인천광역시 부평구 길주로 659 602호 (6층) · 화~금 15:00~22:00 · 토·일 10:00~18:00 · 매주 월요일 휴무 (100% 예약제)</span>
     </div>
   </div>
-  <span>표시된 14K·18K·24K 가격은 기준 금시세(620,000원/돈)를 반영한 가격이며, 실제 주문 시 당일 시세에 맞춰 안내됩니다. 실버·진주 라인은 실버 단일가로 안내됩니다.</span>
+  <span>표시된 14K·18K·24K 가격은 실측 중량과 함량을 그대로 반영한 정찰제 가격이며, 실버·진주 라인은 실버 단일가로 안내됩니다.</span>
 </footer>
 
 <!-- Product Detail Modal -->
@@ -3458,7 +3444,7 @@
       <img src="assets/packaging-set.png" alt="GRAM585 패키지 구성">
       <div>
         <strong>패키지 구성 안내</strong>
-        <p>GRAM585 쇼핑백 · 블러시 핑크 쥬얼리 박스 · GRAM585 린넨 파우치 · 품질보증서 · 제품 정보 카드에 담아 정성껏 포장해 드립니다.</p>
+        <p>GRAM585 패키지는 제품·구성에 맞춰 정성껏 선별하여 포장해 발송드립니다. 품질보증서·제품 정보 카드를 동봉해 드려요. (사진은 패키지 연출 예시이며, 모든 구성품이 함께 제공되지 않을 수 있습니다.)</p>
       </div>
     </div>
     <div class="cta-group">
@@ -3508,7 +3494,7 @@
       <ul class="qa-points">
         <li>디자인·착용샷 사진</li>
         <li>손가락 호수 문의</li>
-        <li>금시세·제작 일정</li>
+        <li>가격·제작 일정</li>
         <li>맞춤 제작 상담</li>
       </ul>
       <a class="qa-cta qa-cta--gold" href="https://open.kakao.com/o/sMlFuD3i" target="_blank" rel="noopener">카카오톡 오픈채팅으로 사진 상담하기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -3569,7 +3555,7 @@
         </details>
         <details class="qa-item">
           <summary>가격은 어떻게 정해지나요?</summary>
-          <div class="qa-a"><p>모든 제품은 실측 중량과 함량을 그대로 공개하는 정찰제로 판매해요. 표시 가격에는 기준 금시세가 반영되어 있으며, 실제 주문 시에는 당일 금시세를 기준으로 최종 안내해 드립니다. 실버·진주 라인은 실버 단일가로 안내해 드려요.</p></div>
+          <div class="qa-a"><p>모든 제품은 실측 중량과 함량을 그대로 공개하는 정찰제로 판매해요. 표시된 가격은 실측 중량과 함량을 반영한 정찰가이며, 실버·진주 라인은 실버 단일가로 안내해 드려요. 주문 전 궁금한 가격은 카카오톡으로 편하게 문의해 주세요.</p></div>
         </details>
       </div>
       <p class="qa-foot-note">원하는 답을 못 찾으셨다면 카카오톡으로 편하게 물어보세요.</p>
@@ -3780,7 +3766,7 @@ function getItemPrice(item, karat) {
       const val = calcPrice24k(item.w24, item.w18 || 0, item.labor, currentGoldRate);
       return (item.each ? "각 " : "") + formatPriceWon(val);
     }
-    return item.p24 || "당일 시세 상담";
+    return item.p24 || "상담 문의";
   }
   if (karat === "14k" || karat === "18k") {
     if (item.cat === "14k18k" && typeof item.labor === "number" && item.variants && item.variants.length > 0) {
@@ -3849,37 +3835,11 @@ function itemCatLabel(item) {
   return label;
 }
 
-const rateToggleBtn = document.getElementById("rateToggleBtn");
 const rateAdminPanel = document.getElementById("rateAdminPanel");
-const goldRateInput = document.getElementById("goldRateInput");
-const rateBadgeVal = document.getElementById("rateBadgeVal");
-
-function syncRateUi() {
-  rateBadgeVal.textContent = currentGoldRate.toLocaleString("ko-KR");
-  goldRateInput.value = currentGoldRate;
+/* 관리자 패널은 주소에 ?admin 또는 #admin 이 있을 때만 열립니다. (고객 화면에는 노출하지 않음) */
+if (rateAdminPanel && (/[?&]admin(=1)?(&|$)/.test(location.search) || location.hash === "#admin")) {
+  rateAdminPanel.style.display = "flex";
 }
-syncRateUi();
-
-rateToggleBtn.addEventListener("click", () => {
-  rateAdminPanel.style.display = rateAdminPanel.style.display === "none" ? "flex" : "none";
-});
-
-document.getElementById("applyGoldRateBtn").addEventListener("click", () => {
-  const val = parseInt(goldRateInput.value, 10);
-  if (!isNaN(val) && val >= 100000) {
-    currentGoldRate = val;
-    localStorage.setItem("gram585_gold_rate", String(val));
-    syncRateUi();
-    renderGrid();
-  }
-});
-
-document.getElementById("resetGoldRateBtn").addEventListener("click", () => {
-  currentGoldRate = BASE_GOLD_RATE;
-  localStorage.setItem("gram585_gold_rate", String(BASE_GOLD_RATE));
-  syncRateUi();
-  renderGrid();
-});
 
 /* ================= OPENING EVENT (오픈 기념 즉시할인) =================
    스마트스토어 즉시할인과 같은 규칙: 할인액 = round(판매가 x 요율%), 표시가 = 판매가 - 할인액 (원 단위 그대로)
@@ -3978,7 +3938,7 @@ function csvCell(v) {
 }
 
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const rows = [["번호", "카테고리", "서브카테고리", "상품명", "구성", "기준금값(1돈)", "24K가격", "14K가격", "18K가격", "실버가격"]];
+  const rows = [["번호", "카테고리", "서브카테고리", "상품명", "구성", "단가(3.75g)", "24K가격", "14K가격", "18K가격", "실버가격"]];
   ITEMS.forEach(it => {
     const catLabel = it.cat === "24k" ? "24K 순금" : it.cat === "silver" ? "실버·진주" : "14K·18K";
     const subLabel = itemCatLabel(it);
@@ -4518,8 +4478,7 @@ function openModal(item) {
       <div class="modal-price-line">
         <span>24K 순금 가격</span>
         <strong>${h24 ? `<span class="modal-was">${p24}</span><span class="modal-sale-now">${openingSaleText(p24, mRate)}</span> <span class="open-inline f24">오픈 ${mRate}%</span>` : p24}</strong>
-      </div>
-      <div style="font-size:12px; color:var(--ink-muted);">현재 기준 금시세(${currentGoldRate.toLocaleString("ko-KR")}원/돈) 반영 · 주문 시 당일 시세 안내</div>`;
+      </div>`;
   } else if (item.cat === "silver") {
     html += `
       <div class="modal-price-line">
@@ -4542,7 +4501,7 @@ function openModal(item) {
         <span>18K 가격</span>
         <strong>${mCell(mp18, mh18)}</strong>
       </div>
-      <div style="font-size:12px; color:var(--ink-muted);">현재 기준 금시세(${currentGoldRate.toLocaleString("ko-KR")}원/돈) 반영 · 색상 선택 가능${(mh14 || mh18) ? ` · <span class="open-inline f1418">오픈 ${mRate}%</span>` : ""}</div>`;
+      <div style="font-size:12px; color:var(--ink-muted);">색상 선택 가능${(mh14 || mh18) ? ` · <span class="open-inline f1418">오픈 ${mRate}%</span>` : ""}</div>`;
   }
 
   if (hasVariants) {
@@ -4610,7 +4569,7 @@ renderGrid();
   function lsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
   function lsSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
 
-  /* ---------- Service worker (앱 셸만 캐시, HTML·가격·금시세·상품 사진은 항상 network) ---------- */
+  /* ---------- Service worker (앱 셸만 캐시, HTML·가격·상품 사진은 항상 network) ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").catch(function () {});

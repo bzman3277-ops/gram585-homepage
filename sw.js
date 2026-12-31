@@ -1,6 +1,6 @@
 /*
   GRAM585 PWA service worker — lightweight shell only.
-  - HTML, prices, gold rate (금시세), ITEMS data and product photos are NEVER cached:
+  - HTML, prices, ITEMS data and product photos are NEVER cached:
     every one of them goes straight to the network, so the newest price / photo always shows.
   - Only the tiny app shell (manifest + PWA icons) is cached, for instant start and a branded offline notice.
 */
@@ -55,7 +55,7 @@ const OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"
   '<div class="mark" aria-hidden="true"><i></i></div>' +
   '<p class="k">GRAM585</p>' +
   '<h1>지금은 오프라인이에요</h1>' +
-  '<p>인터넷에 연결되면 최신 금시세와 상품 가격이 그대로 다시 열려요. 연결을 확인한 뒤 다시 시도해 주세요.</p>' +
+  '<p>인터넷에 연결되면 최신 상품 가격이 그대로 다시 열려요. 연결을 확인한 뒤 다시 시도해 주세요.</p>' +
   '<button type="button" onclick="location.reload()">다시 시도</button>' +
   '</main></body></html>';
 
@@ -99,6 +99,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  /* 3) Everything else (index.html, prices, gold rate, product & hero photos):
+  /* 3) Everything else (index.html, prices, product & hero photos):
         no respondWith → plain network request, always the newest bytes. */
 });
