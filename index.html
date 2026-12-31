@@ -4588,7 +4588,7 @@ detailModal.addEventListener("click", e => {
     e.preventDefault();
     detailModal.classList.remove("open");
     const target = document.getElementById("size-guide");
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
     if (history.replaceState) history.replaceState(null, "", "#size-guide");
   });
 })();
