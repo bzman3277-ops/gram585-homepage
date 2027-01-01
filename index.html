@@ -2613,6 +2613,70 @@
   .sg-modal-guide .sg .cta-link { font-size: 12.5px; }
   .sg-modal-guide .sg .cta-fine { font-size: 12px !important; line-height: 1.65 !important; }
 
+  /* ===== 공유 버튼 · 토스트 (2027-01-01) ===== */
+  .share-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px 0 9px;
+    margin: 0;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 150ms ease, background 150ms ease;
+  }
+  .share-pill svg { width: 14px; height: 14px; display: block; }
+  .share-pill:hover { border-color: #C9A467; }
+  .share-pill:active { background: var(--surface-soft); }
+  .modal-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-share {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--surface-soft);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-share svg { width: 18px; height: 18px; display: block; }
+  .modal-share:active { background: var(--line); }
+  .share-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 12px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(34, 28, 23, 0.92);
+    color: #F7F2E8;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 12px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 9999;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .share-toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 <meta name="keywords" content="부평 주얼리, 인천 순금, 24K 순금, 14K 18K 주얼리, 웨딩밴드, 커플링, 예물, 금반지, 금목걸이, 데일리 주얼리, GRAM585, 그램585">
 <script type="application/ld+json">
@@ -2650,6 +2714,10 @@
           <circle cx="11" cy="11" r="7"/>
           <path d="M20 20L16.5 16.5"/>
         </svg>
+      </button>
+      <button type="button" class="share-pill" id="sharePageBtn" aria-label="이 페이지 공유하기" title="공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.8"/><path d="M8 7.6 12 3.6l4 4"/><path d="M5 12.2v6c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-6"/></svg>
+        <span>공유</span>
       </button>
       <a class="reserve-pill" href="https://open.kakao.com/o/sMlFuD3i" target="_blank" rel="noopener noreferrer">예약 · 카톡 상담</a>
     </div>
@@ -3472,7 +3540,12 @@
   <div class="modal-sheet">
     <div class="modal-top">
       <span class="section-kicker" id="modalCat">CATEGORY</span>
-      <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <div class="modal-top-actions">
+        <button type="button" class="modal-share" id="modalShareBtn" aria-label="이 상품 공유하기" title="이 상품 공유">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.8"/><path d="M8 7.6 12 3.6l4 4"/><path d="M5 12.2v6c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-6"/></svg>
+        </button>
+        <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      </div>
     </div>
     <!-- Core 18: 5-slide carousel (detail_slides) + full curated gallery strip -->
     <div class="md-gallery" id="mdGallery" style="display:none;">
@@ -4673,6 +4746,146 @@ function syncModalSizeGuideTab(item) {
 renderRingBar();
 updateOpeningUi();
 renderGrid();
+</script>
+<script>
+/* ================= GRAM585 공유 버튼 · 딥링크 (?cat= / ?item=) ================= */
+(function () {
+  "use strict";
+
+  var BASE = "https://gram585.kr/";
+  var CAT_KEYS = ["all", "new", "ring", "necklace", "bracelet", "earring", "piercing", "24k", "couple_set"];
+
+  /* ---------- 토스트 ---------- */
+  var toastEl = null, toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "share-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg || "링크가 복사됐어요";
+    window.requestAnimationFrame(function () { toastEl.classList.add("show"); });
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- 클립보드 복사 (+ 구형 브라우저 fallback) ---------- */
+  function copyLink(url) {
+    var done = function () { showToast("링크가 복사됐어요"); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? "링크가 복사됐어요" : "주소를 복사해 주세요");
+      } catch (e) { showToast("주소를 복사해 주세요"); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 공유: navigator.share 우선, 미지원·실패(취소 제외) 시 클립보드 복사 ---------- */
+  function shareLink(url, title, text) {
+    if (navigator.share) {
+      try {
+        navigator.share({ title: title, text: text || "", url: url }).catch(function (err) {
+          if (err && err.name === "AbortError") return; // 사용자가 공유 시트를 취소
+          copyLink(url);
+        });
+      } catch (e) {
+        copyLink(url);
+      }
+    } else {
+      copyLink(url);
+    }
+  }
+
+  /* ---------- URL 정리 (탭 클릭 시 replaceState, 주소를 과하게 더럽히지 않음) ---------- */
+  function replaceUrl(mutator) {
+    try {
+      var u = new URL(location.href);
+      mutator(u);
+      var q = u.searchParams.toString();
+      history.replaceState(null, "", u.pathname + (q ? "?" + q : "") + u.hash);
+    } catch (e) {}
+  }
+  function syncCatToUrl(cat) {
+    replaceUrl(function (u) {
+      if (cat && cat !== "all") u.searchParams.set("cat", cat);
+      else u.searchParams.delete("cat");
+    });
+  }
+  function clearItemFromUrl() {
+    replaceUrl(function (u) { u.searchParams.delete("item"); });
+  }
+
+  /* ---------- 헤더 공유 버튼: 지금 보고 있는 페이지(대분류 탭 포함) ---------- */
+  var sharePageBtn = document.getElementById("sharePageBtn");
+  if (sharePageBtn) {
+    sharePageBtn.addEventListener("click", function () {
+      var cat = (typeof currentCat === "string" && currentCat !== "all") ? currentCat : "";
+      var url = BASE + (cat ? "?cat=" + encodeURIComponent(cat) : "");
+      shareLink(url, "GRAM585 그램585 — 부평 주얼리 · 순금", "GRAM585 그램585의 주얼리를 확인해 보세요.");
+    });
+  }
+
+  /* ---------- 상품 상세 모달 공유 버튼: 상품 전용 딥링크 ---------- */
+  var modalShareBtn = document.getElementById("modalShareBtn");
+  if (modalShareBtn) {
+    modalShareBtn.addEventListener("click", function () {
+      if (!modalItem) return;
+      shareLink(BASE + "?item=" + modalItem.id, "[GRAM585] " + modalItem.name, modalItem.spec || "GRAM585 그램585");
+    });
+  }
+
+  /* ---------- 대분류 탭 클릭 → URL에 ?cat= 유지/제거 ---------- */
+  document.querySelectorAll("#primaryTabs .ptab").forEach(function (btn) {
+    btn.addEventListener("click", function () { syncCatToUrl(btn.dataset.cat); });
+  });
+
+  /* ---------- 모달을 닫으면 ?item= 제거 ---------- */
+  ["modalClose", "modalCloseBtn"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", clearItemFromUrl);
+  });
+  var dm = document.getElementById("detailModal");
+  if (dm) {
+    dm.addEventListener("click", function (e) { if (e.target === dm) clearItemFromUrl(); });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && dm && dm.classList.contains("open")) clearItemFromUrl();
+  });
+
+  /* ---------- 페이지 로드 시 딥링크 적용: ?cat=key → 탭 선택, ?item=id → 상세 모달 자동 오픈 ---------- */
+  (function applyDeepLink() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    var cat = params.get("cat");
+    if (cat && cat !== "all" && CAT_KEYS.indexOf(cat) >= 0 && typeof selectCategory === "function") {
+      selectCategory(cat);
+    }
+    var id = parseInt(params.get("item") || "", 10);
+    if (id && typeof openModal === "function") {
+      var it = ITEMS.find(function (x) { return x.id === id; });
+      if (it) openModal(it);
+    }
+  })();
+})();
 </script>
 <script>
 /* ================= GRAM585 상담 · Q&A · 서비스워커 ================= */
