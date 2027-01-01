@@ -1261,6 +1261,54 @@
     letter-spacing: 0.04em; white-space: nowrap;
   }
   .md-spec-table td { color: var(--ink); }
+
+  /* ===== 14K·18K 색상 선택 (핑크골드 / 옐로우골드 / 화이트골드) ===== */
+  .md-color {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 12px 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .md-color-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  }
+  .md-color-head .md-block-kicker { margin-bottom: 0; }
+  .md-color-current {
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .md-color-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .md-color-chip {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 42px; padding: 8px 4px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--ink-sub);
+    font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em;
+    cursor: pointer; transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+  }
+  .md-color-chip .sw {
+    width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(28, 25, 23, 0.14);
+  }
+  .md-color-chip .sw.sw-pink { background: #E4B7A2; }
+  .md-color-chip .sw.sw-yellow { background: #E3C463; }
+  .md-color-chip .sw.sw-white { background: #F1EFEA; }
+  .md-color-chip.active {
+    border-color: var(--gold); background: var(--gold-soft); color: var(--ink);
+    box-shadow: 0 0 0 1px var(--gold) inset;
+  }
+  .md-color-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .md-color-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+  .md-color-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+  .md-color-copy {
+    border: none; background: transparent; padding: 0;
+    font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--gold);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+    min-height: 28px;
+  }
+  @media (max-width: 360px) { .md-color-chip { font-size: 11.5px; } }
   .md-care {
     border: 1px solid #E6D9C3;
     background: linear-gradient(180deg, #FBF7F0, #F6EFE4);
@@ -3572,6 +3620,22 @@
     <p id="modalSpec" style="margin:0; font-size:13px; color:var(--ink-sub);"></p>
     <p class="modal-desc" id="modalDesc"></p>
     <div class="modal-prices" id="modalPrices"></div>
+    <!-- 14K·18K 전 상품 색상 선택 (핑크골드 / 옐로우골드 / 화이트골드) — 24K 순금·실버 925는 JS에서 숨김 -->
+    <div class="md-color" id="modalColorPick" style="display:none;">
+      <div class="md-color-head">
+        <span class="md-block-kicker">COLOR · 색상 선택</span>
+        <span class="md-color-current" id="modalColorCurrent">핑크골드</span>
+      </div>
+      <div class="md-color-chips" id="modalColorChips" role="radiogroup" aria-label="골드 색상 선택">
+        <button type="button" class="md-color-chip" data-color="핑크골드" role="radio" aria-checked="false"><span class="sw sw-pink" aria-hidden="true"></span>핑크골드</button>
+        <button type="button" class="md-color-chip" data-color="옐로우골드" role="radio" aria-checked="false"><span class="sw sw-yellow" aria-hidden="true"></span>옐로우골드</button>
+        <button type="button" class="md-color-chip" data-color="화이트골드" role="radio" aria-checked="false"><span class="sw sw-white" aria-hidden="true"></span>화이트골드</button>
+      </div>
+      <div class="md-color-foot">
+        <span class="md-color-note">14K · 18K 동일 가격 · 선택하신 색상으로 제작해 드려요</span>
+        <button type="button" class="md-color-copy" id="modalColorCopy">상담 문구 복사</button>
+      </div>
+    </div>
     <div class="md-specs" id="mdSpecs" style="display:none;">
       <div class="md-block-kicker">PRODUCT DETAILS</div>
       <table class="md-spec-table"><tbody id="mdSpecBody"></tbody></table>
@@ -4510,10 +4574,19 @@ function renderModalSpecs(item) {
   const sp = (item.gallery && item.gallery.specs) || {};
   const body = document.getElementById("mdSpecBody");
   body.innerHTML = "";
+  let colorRowPlaced = false;
   MD_SPEC_ROWS.forEach(([label, key]) => {
     if (!sp[key]) return;
     body.innerHTML += `<tr><th>${label}</th><td>${mdEsc(sp[key])}</td></tr>`;
+    // 14K·18K 전 상품: 선택한 골드 색상을 specs 표에서 '컬러 · 옵션' 바로 아래에 함께 표시(클릭 시 갱신)
+    if (key === "color_options" && item.cat === "14k18k") {
+      body.innerHTML += `<tr><th>선택 색상</th><td id="mdColorSpecValue">${mdEsc(modalColor)}</td></tr>`;
+      colorRowPlaced = true;
+    }
   });
+  if (item.cat === "14k18k" && !colorRowPlaced) {
+    body.innerHTML += `<tr><th>선택 색상</th><td id="mdColorSpecValue">${mdEsc(modalColor)}</td></tr>`;
+  }
   document.getElementById("mdSpecs").style.display = body.children.length ? "block" : "none";
   document.getElementById("mdCareLead").textContent = sp.lead_time || "주문 확인 후 제작 · 영업일 기준 약 7~10일 소요";
   document.getElementById("mdCareWarranty").textContent = `GRAM585 품질보증서와 함량·중량이 적힌 제품 정보 카드를 동봉해 드립니다.${sp.purity ? ` (함량: ${sp.purity})` : ""}`;
@@ -4539,8 +4612,49 @@ function renderModalSpecs(item) {
   });
 })();
 
+/* ===== 14K·18K 색상 선택 (핑크골드 / 옐로우골드 / 화이트골드) — 24K 순금·실버 925 제외 ===== */
+const MODAL_COLORS = ["핑크골드", "옐로우골드", "화이트골드"];
+const colorPref = {}; // item.id -> 선택 색상
+let modalColor = "핑크골드";
+
+function defaultColorFor(item) {
+  const sp = (item && item.gallery && item.gallery.specs) || {};
+  const raw = String(sp.color_options || "");
+  const tokens = [["핑크골드", "핑크골드"], ["옐로우골드", "옐로우골드"], ["화이트골드", "화이트골드"], ["로즈골드", "핑크골드"]];
+  let best = null;
+  tokens.forEach(function (t) {
+    const at = raw.indexOf(t[0]);
+    if (at >= 0 && (!best || at < best.at)) best = { at: at, color: t[1] };
+  });
+  return best ? best.color : "핑크골드";
+}
+
+function colorInquiryText(item, color) {
+  const lines = ["[GRAM585] " + item.name, "선택 색상: " + color];
+  if (item.cat === "14k18k") lines.push("14K " + getItemPrice(item, "14k") + " / 18K " + getItemPrice(item, "18k"));
+  lines.push("https://gram585.kr/?item=" + item.id);
+  return lines.join("\n");
+}
+
+function applyModalColor(item) {
+  const box = document.getElementById("modalColorPick");
+  const is14 = !!(item && item.cat === "14k18k");
+  if (box) box.style.display = is14 ? "grid" : "none";
+  if (!is14) return;
+  document.querySelectorAll("#modalColorChips .md-color-chip").forEach(function (b) {
+    const on = b.dataset.color === modalColor;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const cur = document.getElementById("modalColorCurrent");
+  if (cur) cur.textContent = modalColor;
+  const cell = document.getElementById("mdColorSpecValue");
+  if (cell) cell.textContent = modalColor;
+}
+
 function openModal(item) {
   modalItem = item;
+  modalColor = (item.cat === "14k18k") ? (colorPref[item.id] || defaultColorFor(item)) : "핑크골드";
   document.getElementById("modalStore").href = item.storeUrl || DEFAULT_STORE_URL;
   document.getElementById("modalCat").textContent = `${badgeText(item)} · ${itemCatLabel(item)}`;
   document.getElementById("modalTitle").textContent = item.name;
@@ -4661,9 +4775,73 @@ function openModal(item) {
   }
 
   pricesBox.innerHTML = html;
+  applyModalColor(item);
   syncModalSizeGuideTab(item);
   detailModal.classList.add("open");
 }
+
+/* 색상 칩 클릭 · 상담 문구 복사(선택 색상 포함) */
+document.querySelectorAll("#modalColorChips .md-color-chip").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    if (!modalItem) return;
+    modalColor = btn.dataset.color;
+    colorPref[modalItem.id] = modalColor;
+    applyModalColor(modalItem);
+  });
+});
+
+let colorToastEl = null, colorToastTimer = null;
+function showColorToast(msg) {
+  if (!colorToastEl) {
+    colorToastEl = document.createElement("div");
+    colorToastEl.className = "share-toast";
+    colorToastEl.setAttribute("role", "status");
+    colorToastEl.setAttribute("aria-live", "polite");
+    document.body.appendChild(colorToastEl);
+  }
+  colorToastEl.textContent = msg;
+  window.requestAnimationFrame(function () { colorToastEl.classList.add("show"); });
+  window.clearTimeout(colorToastTimer);
+  colorToastTimer = window.setTimeout(function () { colorToastEl.classList.remove("show"); }, 2600);
+}
+function copyColorInquiry(msg) {
+  if (!modalItem) return;
+  const text = colorInquiryText(modalItem, modalColor);
+  const done = function () { showColorToast(msg || "상담 문구가 복사됐어요 · 채팅창에 붙여넣어 주세요"); };
+  const fallback = function () {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) done(); else showColorToast("문구를 복사하지 못했어요");
+    } catch (e) { showColorToast("문구를 복사하지 못했어요"); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+(function wireModalColorControls() {
+  const copyBtn = document.getElementById("modalColorCopy");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    copyColorInquiry("상담 문구가 복사됐어요 · 카톡 채팅창에 붙여넣어 주세요");
+  });
+  const kakaoEl = document.getElementById("modalKakao");
+  if (kakaoEl) kakaoEl.addEventListener("click", function () {
+    if (modalItem && modalItem.cat === "14k18k") copyColorInquiry("선택 색상이 담긴 상담 문구를 복사했어요 · 채팅창에 붙여넣어 주세요");
+  });
+})();
 
 document.getElementById("modalClose").addEventListener("click", () => detailModal.classList.remove("open"));
 document.getElementById("modalCloseBtn").addEventListener("click", () => detailModal.classList.remove("open"));
